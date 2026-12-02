@@ -1,0 +1,273 @@
+{
+ "condition_text": "split first (canonical stratified 70/10/20, seed 42); every fitted step on train only; validation for selection; test scored once",
+ "config": {
+  "data": "the published 20,000-row sample (rs=1); each sampled row keeps its role from the canonical split",
+  "pipeline": "TF-IDF (1,2) 500k on train -> SMOTE(rs=0) on train -> BernoulliNB, alpha chosen on validation accuracy; corrected CV (SMOTE inside folds) reported as info"
+ },
+ "deviations": [
+  "spaCy en_core_web_sm 3.8.0 with spaCy 3.8 (the 2024 Kaggle image had 3.7.x); lemmas and stop flags may differ for a few tokens",
+  "multiprocessing.Pool over np.array_split replaced by nlp.pipe(n_process); row order and per-text processing are unchanged"
+ ],
+ "seeds": [
+  null
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 13895,
+  "val": 2027,
+  "test": 4078,
+  "unused": 0,
+  "train_classes": {
+   "0": 997,
+   "1": 708,
+   "2": 4097,
+   "3": 4358,
+   "4": 305,
+   "5": 635,
+   "6": 2795
+  },
+  "val_classes": {
+   "0": 141,
+   "1": 100,
+   "2": 597,
+   "3": 618,
+   "4": 49,
+   "5": 93,
+   "6": 429
+  },
+  "test_classes": {
+   "0": 298,
+   "1": 208,
+   "2": 1203,
+   "3": 1276,
+   "4": 74,
+   "5": 211,
+   "6": 808
+  }
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Personality disorder",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "BernoulliNB": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 4078,
+      "accuracy": 0.5345757724374693,
+      "macro_f1": 0.3145622718773187,
+      "weighted_f1": 0.4607186911140404,
+      "per_class_f1": {
+       "Anxiety": 0.42487046632124353,
+       "Bipolar": 0.13452914798206278,
+       "Depression": 0.546345139412208,
+       "Normal": 0.6848035174498489,
+       "Personality disorder": 0.10256410256410256,
+       "Stress": 0.10714285714285714,
+       "Suicidal": 0.20168067226890757
+      },
+      "support": {
+       "Anxiety": 298,
+       "Bipolar": 208,
+       "Depression": 1203,
+       "Normal": 1276,
+       "Personality disorder": 74,
+       "Stress": 211,
+       "Suicidal": 808
+      },
+      "confusion": [
+       [
+        82,
+        0,
+        93,
+        123,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        15,
+        123,
+        68,
+        0,
+        0,
+        1
+       ],
+       [
+        2,
+        0,
+        725,
+        428,
+        0,
+        1,
+        47
+       ],
+       [
+        0,
+        0,
+        30,
+        1246,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        45,
+        25,
+        4,
+        0,
+        0
+       ],
+       [
+        3,
+        0,
+        94,
+        102,
+        0,
+        12,
+        0
+       ],
+       [
+        0,
+        0,
+        341,
+        371,
+        0,
+        0,
+        96
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.5345757724374693,
+     "accuracy_ci95": [
+      0.5196174595389897,
+      0.5495340853359489
+     ],
+     "macro_f1": 0.3145622718773187,
+     "macro_f1_ci95": [
+      0.292376284463546,
+      0.33741635431067873
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.5345757724374693,
+    "macro_f1": 0.3145622718773187,
+    "weighted_f1": 0.4607186911140404,
+    "per_class_f1": {
+     "Anxiety": 0.42487046632124353,
+     "Bipolar": 0.13452914798206278,
+     "Depression": 0.546345139412208,
+     "Normal": 0.6848035174498489,
+     "Personality disorder": 0.10256410256410256,
+     "Stress": 0.10714285714285714,
+     "Suicidal": 0.20168067226890757
+    },
+    "accuracy_ci95": [
+     0.5196174595389897,
+     0.5495340853359489
+    ],
+    "macro_f1_ci95": [
+     0.292376284463546,
+     0.33741635431067873
+    ]
+   },
+   "val": {
+    "accuracy": 0.5347804637395165,
+    "macro_f1": 0.3190119707176982
+   },
+   "info": [
+    {
+     "alpha_selected_on_val": 0.1,
+     "val_accuracy_by_alpha": {
+      "0.1": 0.5347804637395165,
+      "0.5": 0.5170202269363592,
+      "1.0": 0.5046867291563888,
+      "5.0": 0.4568327577701036,
+      "10.0": 0.42969906265416874
+     },
+     "corrected_cv_best_score": 0.5373875494782295,
+     "corrected_cv_best_alpha": 0.1,
+     "smote_rows": 30506,
+     "tfidf_features": 359467
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB03_P1_BernoulliNB.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "BernoulliNB",
+ "headline": {
+  "model": "BernoulliNB",
+  "accuracy": 0.5345757724374693,
+  "accuracy_ci95": [
+   0.5196174595389897,
+   0.5495340853359489
+  ],
+  "macro_f1": 0.3145622718773187,
+  "macro_f1_ci95": [
+   0.292376284463546,
+   0.33741635431067873
+  ],
+  "weighted_f1": 0.4607186911140404,
+  "per_class_f1": {
+   "Anxiety": 0.42487046632124353,
+   "Bipolar": 0.13452914798206278,
+   "Depression": 0.546345139412208,
+   "Normal": 0.6848035174498489,
+   "Personality disorder": 0.10256410256410256,
+   "Stress": 0.10714285714285714,
+   "Suicidal": 0.20168067226890757
+  }
+ },
+ "published": {
+  "metric": "accuracy",
+  "headline_model": "BernoulliNB",
+  "test_n": 1000,
+  "cv_best_score_on_smote_data": 0.8089163642783213,
+  "models": {
+   "BernoulliNB": {
+    "accuracy": 0.56,
+    "macro_f1": 0.38,
+    "weighted_f1": 0.51
+   }
+  },
+  "per_class_f1": {
+   "Anxiety": 0.42,
+   "Bipolar": 0.07,
+   "Depression": 0.55,
+   "Normal": 0.7,
+   "Personality disorder": 0.37,
+   "Stress": 0.18,
+   "Suicidal": 0.39
+  }
+ },
+ "runtime_seconds": 11.7,
+ "fit_info": [
+  null
+ ],
+ "notebook": "NB03",
+ "condition": "P1",
+ "finished": "2026-11-30 14:34:18",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "imblearn": "0.14.2",
+  "spacy": "3.8.18"
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "condition_text": "P0: pipeline as published (same preprocessing, split call and seed, resampling, vectorizer, model, hyper-parameters and evaluation)",
+ "config": {
+  "variant": "P0a exact-copy augmentation",
+  "split": "train_test_split(test_size=0.2, random_state=42) on 106,086 rows",
+  "best_C": 100,
+  "cv_scores": {
+   "0.01": 0.5865343179008218,
+   "0.1": 0.7215676106461228,
+   "1": 0.7878941610290175,
+   "10": 0.8301833564548428,
+   "100": 0.8428146961429347
+  },
+  "tfidf_features": 10000
+ },
+ "deviations": [
+  "augmentation emulated as an exact copy (P0a); TextBlob.translate is removed and its silent except branch returns the input",
+  "P0b (real en->fr->en back-translation) not run: no offline MT model available and 2 x 53k translations would need many GPU hours"
+ ],
+ "sizes": {
+  "rows_after_augmentation": 106086,
+  "train": 84868,
+  "test": 21218
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Personality disorder",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "LogisticRegression": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 21218,
+      "accuracy": 0.8666226788575737,
+      "macro_f1": 0.867912366794925,
+      "weighted_f1": 0.8662206141755514,
+      "per_class_f1": {
+       "Anxiety": 0.9139542378343538,
+       "Bipolar": 0.9147149801148917,
+       "Depression": 0.8298768632534025,
+       "Normal": 0.9425183851118115,
+       "Personality disorder": 0.832,
+       "Stress": 0.8686770428015564,
+       "Suicidal": 0.7736450584484591
+      },
+      "support": {
+       "Anxiety": 1562,
+       "Bipolar": 1150,
+       "Depression": 6182,
+       "Normal": 6571,
+       "Personality disorder": 447,
+       "Stress": 1047,
+       "Suicidal": 4259
+      },
+      "confusion": [
+       [
+        1418,
+        4,
+        45,
+        58,
+        4,
+        14,
+        19
+       ],
+       [
+        11,
+        1035,
+        27,
+        51,
+        4,
+        10,
+        12
+       ],
+       [
+        40,
+        33,
+        5122,
+        133,
+        12,
+        25,
+        817
+       ],
+       [
+        32,
+        25,
+        90,
+        6280,
+        36,
+        42,
+        66
+       ],
+       [
+        4,
+        0,
+        14,
+        62,
+        364,
+        2,
+        1
+       ],
+       [
+        32,
+        10,
+        35,
+        56,
+        2,
+        893,
+        19
+       ],
+       [
+        4,
+        6,
+        829,
+        115,
+        6,
+        23,
+        3276
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.8666226788575737,
+     "accuracy_ci95": [
+      0.8615326609482515,
+      0.8710528796305024
+     ],
+     "macro_f1": 0.867912366794925,
+     "macro_f1_ci95": [
+      0.8617613809609564,
+      0.8733495172665732
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.8666226788575737,
+    "macro_f1": 0.867912366794925,
+    "weighted_f1": 0.8662206141755514,
+    "per_class_f1": {
+     "Anxiety": 0.9139542378343538,
+     "Bipolar": 0.9147149801148917,
+     "Depression": 0.8298768632534025,
+     "Normal": 0.9425183851118115,
+     "Personality disorder": 0.832,
+     "Stress": 0.8686770428015564,
+     "Suicidal": 0.7736450584484591
+    },
+    "accuracy_ci95": [
+     0.8615326609482515,
+     0.8710528796305024
+    ],
+    "macro_f1_ci95": [
+     0.8617613809609564,
+     0.8733495172665732
+    ],
+    "published": {
+     "accuracy": 0.867942313130361,
+     "macro_f1": 0.87,
+     "weighted_f1": 0.87
+    },
+    "match": {
+     "accuracy": {
+      "published": 0.867942313130361,
+      "reproduced": 0.8666226788575737,
+      "abs_diff": 0.0013196342727872512,
+      "within_0.01": true
+     },
+     "macro_f1": {
+      "published": 0.87,
+      "reproduced": 0.867912366794925,
+      "abs_diff": 0.00208763320507499,
+      "within_0.01": true
+     },
+     "weighted_f1": {
+      "published": 0.87,
+      "reproduced": 0.8662206141755514,
+      "abs_diff": 0.003779385824448589,
+      "within_0.01": true
+     }
+    },
+    "pred_file": "results\\p1\\pred\\NB04_P0a_LogisticRegression.npz"
+   }
+  }
+ },
+ "selected_model": "LogisticRegression",
+ "headline": {
+  "model": "LogisticRegression",
+  "accuracy": 0.8666226788575737,
+  "accuracy_ci95": [
+   0.8615326609482515,
+   0.8710528796305024
+  ],
+  "macro_f1": 0.867912366794925,
+  "macro_f1_ci95": [
+   0.8617613809609564,
+   0.8733495172665732
+  ],
+  "weighted_f1": 0.8662206141755514,
+  "per_class_f1": {
+   "Anxiety": 0.9139542378343538,
+   "Bipolar": 0.9147149801148917,
+   "Depression": 0.8298768632534025,
+   "Normal": 0.9425183851118115,
+   "Personality disorder": 0.832,
+   "Stress": 0.8686770428015564,
+   "Suicidal": 0.7736450584484591
+  },
+  "match": {
+   "accuracy": {
+    "published": 0.867942313130361,
+    "reproduced": 0.8666226788575737,
+    "abs_diff": 0.0013196342727872512,
+    "within_0.01": true
+   },
+   "macro_f1": {
+    "published": 0.87,
+    "reproduced": 0.867912366794925,
+    "abs_diff": 0.00208763320507499,
+    "within_0.01": true
+   },
+   "weighted_f1": {
+    "published": 0.87,
+    "reproduced": 0.8662206141755514,
+    "abs_diff": 0.003779385824448589,
+    "within_0.01": true
+   }
+  }
+ },
+ "published": {
+  "metric": "accuracy",
+  "headline_model": "LogisticRegression",
+  "test_n": 21218,
+  "best_C": 100,
+  "models": {
+   "LogisticRegression": {
+    "accuracy": 0.867942313130361,
+    "macro_f1": 0.87,
+    "weighted_f1": 0.87
+   }
+  },
+  "per_class_f1": {
+   "Anxiety": 0.92,
+   "Bipolar": 0.91,
+   "Depression": 0.83,
+   "Normal": 0.94,
+   "Personality disorder": 0.83,
+   "Stress": 0.87,
+   "Suicidal": 0.78
+  }
+ },
+ "runtime_seconds": 134.7,
+ "seeds": [
+  42
+ ],
+ "variant": "a",
+ "twin_analysis": {
+  "test_rows": 21218,
+  "test_rows_whose_twin_is_in_train": 16904,
+  "acc_on_test_rows_with_twin_in_train": 0.9086606720302887,
+  "acc_on_test_rows_without_twin_in_train": 0.7019007881316643,
+  "empty_statement_rows_in_test": 140
+ },
+ "copy_flag_test": [],
+ "notebook": "NB04",
+ "condition": "P0a",
+ "finished": "2026-11-30 14:35:13",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "nltk": "3.10.4"
+ }
+}

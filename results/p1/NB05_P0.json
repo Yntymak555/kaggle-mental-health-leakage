@@ -1,0 +1,273 @@
+{
+ "condition_text": "P0: pipeline as published (same preprocessing, split call and seed, resampling, vectorizer, model, hyper-parameters and evaluation)",
+ "config": {
+  "split": "train_test_split(test_size=0.2, random_state=42) after whole-sample oversampling",
+  "majority_size": 6140,
+  "rows_after_oversampling": 42980,
+  "embedding": "bert-base-uncased pooler_output max_len 128 device cpu torch 2.6.0+cu124 unique texts 19740 seconds 1336",
+  "best_iteration": 499,
+  "early_stopping_on": "test split (as published)"
+ },
+ "deviations": [
+  "TF-Hub BERT (TensorFlow) replaced by HF bert-base-uncased pooler_output (same original checkpoint, PyTorch, CPU, max_len 128)",
+  "xgboost 3: early_stopping_rounds in the constructor; 'lambda_' is passed through and ignored as in the original",
+  "reported values are rounded to two decimals in the notebook output"
+ ],
+ "sizes": {
+  "train": 34384,
+  "test": 8596
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Personality disorder",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "XGB_on_BERT": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 8596,
+      "accuracy": 0.9461377384830154,
+      "macro_f1": 0.9450580601384608,
+      "weighted_f1": 0.9455221250387448,
+      "per_class_f1": {
+       "Anxiety": 0.9814302647175029,
+       "Bipolar": 0.9817444219066938,
+       "Depression": 0.8576285592860179,
+       "Normal": 0.9354838709677419,
+       "Personality disorder": 0.9980071741729772,
+       "Stress": 0.9772357723577236,
+       "Suicidal": 0.883876357560568
+      },
+      "support": {
+       "Anxiety": 1252,
+       "Bipolar": 1215,
+       "Depression": 1220,
+       "Normal": 1260,
+       "Personality disorder": 1252,
+       "Stress": 1210,
+       "Suicidal": 1187
+      },
+      "confusion": [
+       [
+        1242,
+        2,
+        0,
+        5,
+        0,
+        0,
+        3
+       ],
+       [
+        1,
+        1210,
+        0,
+        0,
+        0,
+        0,
+        4
+       ],
+       [
+        15,
+        18,
+        1009,
+        36,
+        4,
+        15,
+        123
+       ],
+       [
+        15,
+        7,
+        28,
+        1160,
+        0,
+        32,
+        18
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        1252,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        3,
+        1,
+        1,
+        1202,
+        1
+       ],
+       [
+        4,
+        13,
+        93,
+        18,
+        0,
+        1,
+        1058
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.9461377384830154,
+     "accuracy_ci95": [
+      0.9413680781758957,
+      0.9507910656119125
+     ],
+     "macro_f1": 0.9450580601384608,
+     "macro_f1_ci95": [
+      0.9403230914642342,
+      0.9495616231234368
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.9461377384830154,
+    "macro_f1": 0.9450580601384608,
+    "weighted_f1": 0.9455221250387448,
+    "per_class_f1": {
+     "Anxiety": 0.9814302647175029,
+     "Bipolar": 0.9817444219066938,
+     "Depression": 0.8576285592860179,
+     "Normal": 0.9354838709677419,
+     "Personality disorder": 0.9980071741729772,
+     "Stress": 0.9772357723577236,
+     "Suicidal": 0.883876357560568
+    },
+    "accuracy_ci95": [
+     0.9413680781758957,
+     0.9507910656119125
+    ],
+    "macro_f1_ci95": [
+     0.9403230914642342,
+     0.9495616231234368
+    ],
+    "published": {
+     "accuracy": 0.94,
+     "macro_f1": 0.94,
+     "weighted_f1": 0.94
+    },
+    "match": {
+     "accuracy": {
+      "published": 0.94,
+      "reproduced": 0.9461377384830154,
+      "abs_diff": 0.006137738483015465,
+      "within_0.01": true
+     },
+     "macro_f1": {
+      "published": 0.94,
+      "reproduced": 0.9450580601384608,
+      "abs_diff": 0.005058060138460885,
+      "within_0.01": true
+     },
+     "weighted_f1": {
+      "published": 0.94,
+      "reproduced": 0.9455221250387448,
+      "abs_diff": 0.0055221250387448295,
+      "within_0.01": true
+     }
+    },
+    "pred_file": "results\\p1\\pred\\NB05_P0_XGB_on_BERT.npz"
+   }
+  }
+ },
+ "selected_model": "XGB_on_BERT",
+ "headline": {
+  "model": "XGB_on_BERT",
+  "accuracy": 0.9461377384830154,
+  "accuracy_ci95": [
+   0.9413680781758957,
+   0.9507910656119125
+  ],
+  "macro_f1": 0.9450580601384608,
+  "macro_f1_ci95": [
+   0.9403230914642342,
+   0.9495616231234368
+  ],
+  "weighted_f1": 0.9455221250387448,
+  "per_class_f1": {
+   "Anxiety": 0.9814302647175029,
+   "Bipolar": 0.9817444219066938,
+   "Depression": 0.8576285592860179,
+   "Normal": 0.9354838709677419,
+   "Personality disorder": 0.9980071741729772,
+   "Stress": 0.9772357723577236,
+   "Suicidal": 0.883876357560568
+  },
+  "match": {
+   "accuracy": {
+    "published": 0.94,
+    "reproduced": 0.9461377384830154,
+    "abs_diff": 0.006137738483015465,
+    "within_0.01": true
+   },
+   "macro_f1": {
+    "published": 0.94,
+    "reproduced": 0.9450580601384608,
+    "abs_diff": 0.005058060138460885,
+    "within_0.01": true
+   },
+   "weighted_f1": {
+    "published": 0.94,
+    "reproduced": 0.9455221250387448,
+    "abs_diff": 0.0055221250387448295,
+    "within_0.01": true
+   }
+  }
+ },
+ "published": {
+  "metric": "accuracy",
+  "headline_model": "XGB_on_BERT",
+  "test_n": 8596,
+  "models": {
+   "XGB_on_BERT": {
+    "accuracy": 0.94,
+    "macro_f1": 0.94,
+    "weighted_f1": 0.94
+   }
+  },
+  "per_class_f1": {
+   "Normal": 0.93,
+   "Depression": 0.85,
+   "Suicidal": 0.88,
+   "Anxiety": 0.98,
+   "Bipolar": 0.98,
+   "Stress": 0.98,
+   "Personality disorder": 1.0
+  }
+ },
+ "runtime_seconds": 1081.5,
+ "seeds": [
+  42
+ ],
+ "copy_analysis": {
+  "test_rows": 8596,
+  "test_rows_whose_statement_row_is_also_in_train": 6434,
+  "acc_with_copy_in_train": 0.9995337270749145,
+  "acc_without_copy_in_train": 0.7872340425531915
+ },
+ "notebook": "NB05",
+ "condition": "P0",
+ "finished": "2026-11-30 15:17:19",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "xgboost": "3.4.1"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "aradhakkandhari_suicidal-mental-health-dataset.zip": {
+  "sha256": "501d66b930a230bdc577605f5f380d5b669f76baeed6464567483a7af3ba21ca",
+  "members": [
+   {
+    "name": "mental-health.csv",
+    "size": 17450232
+   }
+  ]
+ },
+ "aunanya875_suicidal-tweet-detection-dataset.zip": {
+  "sha256": "f5781540ec8a5bbc1dc2374ff8707308958dfc27d170cf4bcbf61cf677de6c11",
+  "members": [
+   {
+    "name": "Suicide_Ideation_Dataset(Twitter-based).csv",
+    "size": 227918
+   }
+  ]
+ },
+ "gargmanas_sentimental-analysis-for-tweets.zip": {
+  "sha256": "c9698f202a14a178708bfafbd414fbf0bf9a91b2f65fb561f869490160b15462",
+  "members": [
+   {
+    "name": "sentiment_tweets3.csv",
+    "size": 1078257
+   }
+  ]
+ },
+ "infamouscoder_depression-reddit-cleaned.zip": {
+  "sha256": "af71f88976c0a844f285689199495439a8fdc0ccddcadfcdb74dd123f33d2b38",
+  "members": [
+   {
+    "name": "depression_dataset_reddit_cleaned.csv",
+    "size": 2824812
+   }
+  ]
+ },
+ "kreeshrajani_3k-conversations-dataset-for-chatbot.zip": {
+  "sha256": "dd9b380fe19cab24163dafed572853f0b0ea4f6b39278e7b3bc8d0d5529deb80",
+  "members": [
+   {
+    "name": "Conversation.csv",
+    "size": 264576
+   }
+  ]
+ },
+ "michellevp_mental-health-dataset-bipolar.zip": {
+  "sha256": "de63223a1aef6c88f33c5bb9ea841995afefd14126821f7dd1e1e9f560658697",
+  "members": [
+   {
+    "name": "bipolar_dataset.csv",
+    "size": 3688570
+   }
+  ]
+ },
+ "michellevp_predicting-anxiety-in-mental-health-data.zip": {
+  "sha256": "acd047933075f4f6d9ecfc3b1a8f35035be024ca8656efc22f30239188ea8393",
+  "members": [
+   {
+    "name": "healthanxiety_dataset.csv",
+    "size": 4224525
+   }
+  ]
+ },
+ "neelghoshal_reddit-mental-health-data.zip": {
+  "sha256": "2ef886c53fe4987852ef3314ecb3882c90138471c4321c486a1fd7bec82b9eb1",
+  "members": [
+   {
+    "name": "data_to_be_cleansed.csv",
+    "size": 5057204
+   }
+  ]
+ },
+ "sahasourav17_students-anxiety-and-depression-dataset.zip": {
+  "sha256": "71bcf3815f2283ac03bedecbfbd254ba72f0f65823160afde9804d87045c14ed",
+  "members": [
+   {
+    "name": "dataset.xlsx",
+    "size": 342418
+   }
+  ]
+ },
+ "samh.zip": {
+  "sha256": "bc758c3444e441c981032b535fa602b5240916ba3e565bd4ba77a0066ba07d0a",
+  "members": [
+   {
+    "name": "Combined Data.csv",
+    "size": 31469558
+   }
+  ]
+ }
+}

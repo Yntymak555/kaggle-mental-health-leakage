@@ -1,0 +1,6 @@
+# GPU part (separate environment; Python 3.12.10, CUDA 12.4)
+torch==2.6.0
+transformers==5.17.0
+numpy
+pandas
+scikit-learn

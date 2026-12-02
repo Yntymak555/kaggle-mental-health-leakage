@@ -1,0 +1,196 @@
+{
+ "condition_text": "P1 after removing exact duplicates (lower-case + whitespace) and grouping near-duplicates (char 5-gram TF-IDF cosine >= 0.90, first 1,500 chars); group-aware stratified 70/10/20, seed 42",
+ "config": {
+  "lr": 5e-05,
+  "bs": 8,
+  "accum": 1,
+  "epochs": 3,
+  "wd": 0.0,
+  "warmup_steps": 0,
+  "max_len": 512,
+  "tag": "NB07",
+  "selection": "final epoch (as published); validation monitored only"
+ },
+ "deviations": [
+  "fine-tuning in fp16 autocast with GradScaler (the notebooks used fp32 on a Kaggle GPU)",
+  "plain PyTorch loop instead of HF Trainer (same optimiser, schedule, clipping, evaluation per epoch)",
+  "dynamic padding per batch instead of padding to the maximum length (identical outputs under the attention mask)",
+  "seeds reduced to [42] by the GPU time budget (protocol: 42, 43, 44 for P1-P3)"
+ ],
+ "seeds": [
+  42
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 5355,
+  "val": 765,
+  "test": 1530,
+  "unused": 81,
+  "train_classes": {
+   "0": 2722,
+   "1": 2633
+  },
+  "val_classes": {
+   "0": 389,
+   "1": 376
+  },
+  "test_classes": {
+   "0": 778,
+   "1": 752
+  }
+ },
+ "test_labels": [
+  "0",
+  "1"
+ ],
+ "models": {
+  "RoBERTa_finetuned": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 1530,
+      "accuracy": 0.9712418300653595,
+      "macro_f1": 0.9712180264424762,
+      "weighted_f1": 0.9712320922196345,
+      "per_class_f1": {
+       "0": 0.9720457433290979,
+       "1": 0.9703903095558546
+      },
+      "support": {
+       "0": 778,
+       "1": 752
+      },
+      "confusion": [
+       [
+        765,
+        13
+       ],
+       [
+        31,
+        721
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.9712418300653595,
+     "accuracy_ci95": [
+      0.9633823529411765,
+      0.9797385620915032
+     ],
+     "macro_f1": 0.9712180264424762,
+     "macro_f1_ci95": [
+      0.9632412704219968,
+      0.9797194641289976
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.9712418300653595,
+    "macro_f1": 0.9712180264424762,
+    "weighted_f1": 0.9712320922196345,
+    "per_class_f1": {
+     "0": 0.9720457433290979,
+     "1": 0.9703903095558546
+    },
+    "accuracy_ci95": [
+     0.9633823529411765,
+     0.9797385620915032
+    ],
+    "macro_f1_ci95": [
+     0.9632412704219968,
+     0.9797194641289976
+    ]
+   },
+   "val": {
+    "accuracy": 0.9764705882352941,
+    "macro_f1": 0.9764493001491373
+   },
+   "info": [
+    {
+     "history": [
+      {
+       "epoch": 1,
+       "train_loss": 0.2336447034766133,
+       "seconds": 184.9,
+       "val_loss": 0.14104893803596497,
+       "val_accuracy": 0.9647058823529412,
+       "val_macro_f1": 0.9646275488972118
+      },
+      {
+       "epoch": 2,
+       "train_loss": 0.18035039070940667,
+       "seconds": 359.3,
+       "val_loss": 0.13443441689014435,
+       "val_accuracy": 0.9660130718954248,
+       "val_macro_f1": 0.966
+      },
+      {
+       "epoch": 3,
+       "train_loss": 0.11327172361680049,
+       "seconds": 1052.5,
+       "val_loss": 0.1077926903963089,
+       "val_accuracy": 0.9764705882352941,
+       "val_macro_f1": 0.9764493001491373
+      }
+     ],
+     "seconds": 1055.4
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB07_P2_RoBERTa_finetuned.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "RoBERTa_finetuned",
+ "headline": {
+  "model": "RoBERTa_finetuned",
+  "accuracy": 0.9712418300653595,
+  "accuracy_ci95": [
+   0.9633823529411765,
+   0.9797385620915032
+  ],
+  "macro_f1": 0.9712180264424762,
+  "macro_f1_ci95": [
+   0.9632412704219968,
+   0.9797194641289976
+  ],
+  "weighted_f1": 0.9712320922196345,
+  "per_class_f1": {
+   "0": 0.9720457433290979,
+   "1": 0.9703903095558546
+  }
+ },
+ "published": {
+  "metric": "accuracy (final epoch on the held-out 25 %)",
+  "headline_model": "RoBERTa_finetuned",
+  "test_n": 1933,
+  "models": {
+   "RoBERTa_finetuned": {
+    "accuracy": 0.983445
+   }
+  },
+  "binary_f1": 0.982906,
+  "per_epoch_accuracy": [
+   0.958096,
+   0.981376,
+   0.983445
+  ]
+ },
+ "runtime_seconds": 1061.3,
+ "fit_info": [
+  null
+ ],
+ "notebook": "NB07",
+ "condition": "P2",
+ "finished": "2026-12-01 02:26:59",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.17.0"
+ }
+}

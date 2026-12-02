@@ -1,0 +1,321 @@
+{
+ "condition_text": "split first (canonical stratified 70/10/20, seed 42); every fitted step on train only; validation for selection; test scored once",
+ "config": {
+  "pipeline": "same cleaning and architecture; tokenizer fitted on train only; validation monitored each epoch; fixed 5 epochs; test scored once"
+ },
+ "deviations": [
+  "Keras 3 model re-implemented in PyTorch 2.6 (Keras initialisers: glorot_uniform kernels, orthogonal recurrent kernels, forget-gate bias 1; Adam eps 1e-7); trained on CPU",
+  "Keras Tokenizer / pad_sequences re-implemented in Python with the same rules",
+  "no seed in the notebook: seeds 42, 43, 44"
+ ],
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 7219,
+  "val": 1032,
+  "test": 2063,
+  "unused": 0,
+  "train_classes": {
+   "0": 5600,
+   "1": 1619
+  },
+  "val_classes": {
+   "0": 800,
+   "1": 232
+  },
+  "test_classes": {
+   "0": 1600,
+   "1": 463
+  }
+ },
+ "test_labels": [
+  "0",
+  "1"
+ ],
+ "models": {
+  "LSTM_no_embedding": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 2063,
+      "accuracy": 0.9292292777508483,
+      "macro_f1": 0.8854910232273802,
+      "weighted_f1": 0.9244952549083082,
+      "per_class_f1": {
+       "0": 0.9562612342720191,
+       "1": 0.8147208121827412
+      },
+      "support": {
+       "0": 1600,
+       "1": 463
+      },
+      "confusion": [
+       [
+        1596,
+        4
+       ],
+       [
+        142,
+        321
+       ]
+      ]
+     },
+     {
+      "n": 2063,
+      "accuracy": 0.9762481822588464,
+      "macro_f1": 0.9655940219157847,
+      "weighted_f1": 0.9761460953566045,
+      "per_class_f1": {
+       "0": 0.9847399563998754,
+       "1": 0.946448087431694
+      },
+      "support": {
+       "0": 1600,
+       "1": 463
+      },
+      "confusion": [
+       [
+        1581,
+        19
+       ],
+       [
+        30,
+        433
+       ]
+      ]
+     },
+     {
+      "n": 2063,
+      "accuracy": 0.9563742123121668,
+      "macro_f1": 0.9398621756502542,
+      "weighted_f1": 0.9572295999653279,
+      "per_class_f1": {
+       "0": 0.9713740458015268,
+       "1": 0.9083503054989817
+      },
+      "support": {
+       "0": 1600,
+       "1": 463
+      },
+      "confusion": [
+       [
+        1527,
+        73
+       ],
+       [
+        17,
+        446
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.9539505574406205,
+     "accuracy_ci95": [
+      0.9473259007917272,
+      0.9604136370980773
+     ],
+     "macro_f1": 0.9303157402644731,
+     "macro_f1_ci95": [
+      0.9209182815457106,
+      0.9402494862264986
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.9539505574406205,
+    "macro_f1": 0.9303157402644731,
+    "weighted_f1": 0.9526236500767468,
+    "per_class_f1": {
+     "0": 0.9707917454911404,
+     "1": 0.8898397350378056
+    },
+    "accuracy_ci95": [
+     0.9473259007917272,
+     0.9604136370980773
+    ],
+    "macro_f1_ci95": [
+     0.9209182815457106,
+     0.9402494862264986
+    ],
+    "accuracy_sd_seeds": 0.023602964273271645,
+    "macro_f1_sd_seeds": 0.040895885137135816
+   },
+   "val": {
+    "accuracy": 0.9483204134366926,
+    "macro_f1": 0.9202083833870667
+   },
+   "info": [
+    {
+     "maxlen": 75,
+     "vocab": 17143,
+     "history": [
+      {
+       "epoch": 1,
+       "loss": 0.4906095687265392,
+       "seconds": 54.3,
+       "monitor_accuracy": 0.8226744186046512
+      },
+      {
+       "epoch": 2,
+       "loss": 0.4131554267151829,
+       "seconds": 110.1,
+       "monitor_accuracy": 0.8391472868217055
+      },
+      {
+       "epoch": 3,
+       "loss": 0.25940350896620423,
+       "seconds": 163.9,
+       "monitor_accuracy": 0.9156976744186046
+      },
+      {
+       "epoch": 4,
+       "loss": 0.18264624968115387,
+       "seconds": 210.1,
+       "monitor_accuracy": 0.8711240310077519
+      },
+      {
+       "epoch": 5,
+       "loss": 0.21144656265524223,
+       "seconds": 256.6,
+       "monitor_accuracy": 0.9195736434108527
+      }
+     ]
+    },
+    {
+     "maxlen": 75,
+     "vocab": 17143,
+     "history": [
+      {
+       "epoch": 1,
+       "loss": 0.4898433892709394,
+       "seconds": 45.4,
+       "monitor_accuracy": 0.8187984496124031
+      },
+      {
+       "epoch": 2,
+       "loss": 0.44741145993785064,
+       "seconds": 91.1,
+       "monitor_accuracy": 0.810077519379845
+      },
+      {
+       "epoch": 3,
+       "loss": 0.30675390241779865,
+       "seconds": 136.2,
+       "monitor_accuracy": 0.9118217054263565
+      },
+      {
+       "epoch": 4,
+       "loss": 0.1627959918191037,
+       "seconds": 181.5,
+       "monitor_accuracy": 0.9641472868217055
+      },
+      {
+       "epoch": 5,
+       "loss": 0.15843041779295133,
+       "seconds": 226.7,
+       "monitor_accuracy": 0.9689922480620154
+      }
+     ]
+    },
+    {
+     "maxlen": 75,
+     "vocab": 17143,
+     "history": [
+      {
+       "epoch": 1,
+       "loss": 0.4776898545891249,
+       "seconds": 43.7,
+       "monitor_accuracy": 0.8265503875968992
+      },
+      {
+       "epoch": 2,
+       "loss": 0.4158587010469211,
+       "seconds": 88.1,
+       "monitor_accuracy": 0.8323643410852714
+      },
+      {
+       "epoch": 3,
+       "loss": 0.22756652132787192,
+       "seconds": 132.1,
+       "monitor_accuracy": 0.9515503875968992
+      },
+      {
+       "epoch": 4,
+       "loss": 0.16015272316100904,
+       "seconds": 176.8,
+       "monitor_accuracy": 0.9273255813953488
+      },
+      {
+       "epoch": 5,
+       "loss": 0.11110059546482441,
+       "seconds": 221.6,
+       "monitor_accuracy": 0.9563953488372093
+      }
+     ]
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB06_P1_LSTM_no_embedding.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "LSTM_no_embedding",
+ "headline": {
+  "model": "LSTM_no_embedding",
+  "accuracy": 0.9539505574406205,
+  "accuracy_ci95": [
+   0.9473259007917272,
+   0.9604136370980773
+  ],
+  "macro_f1": 0.9303157402644731,
+  "macro_f1_ci95": [
+   0.9209182815457106,
+   0.9402494862264986
+  ],
+  "weighted_f1": 0.9526236500767468,
+  "per_class_f1": {
+   "0": 0.9707917454911404,
+   "1": 0.8898397350378056
+  }
+ },
+ "published": {
+  "metric": "accuracy (epoch-5 val_accuracy on the test split)",
+  "headline_model": "LSTM_no_embedding",
+  "test_n": 2063,
+  "models": {
+   "LSTM_no_embedding": {
+    "accuracy": 0.9806
+   }
+  },
+  "title_claim": 0.96,
+  "epoch_val_accuracy": [
+   0.8017,
+   0.8522,
+   0.9302,
+   0.9607,
+   0.9806
+  ]
+ },
+ "runtime_seconds": 718.7,
+ "fit_info": [
+  null,
+  null,
+  null
+ ],
+ "notebook": "NB06",
+ "condition": "P1",
+ "finished": "2026-11-30 15:08:23",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.6.0+cu124"
+ }
+}

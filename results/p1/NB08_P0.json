@@ -1,0 +1,229 @@
+{
+ "condition_text": "P0: pipeline as published (same preprocessing, split call and seed, resampling, vectorizer, model, hyper-parameters and evaluation)",
+ "config": {
+  "split": "train_test_split(test_size=0.2, random_state=0)",
+  "count_features": 5149,
+  "vectorizer_fitted_on": "all 1785 rows (as published)"
+ },
+ "deviations": [
+  "XGBClassifier defaults of xgboost 3.x except tree_method='exact' to match the xgboost 1.7 default ('auto' -> exact for small data); the xgboost-3 default 'hist' is recorded as a second P0 model"
+ ],
+ "sizes": {
+  "train": 1428,
+  "test": 357
+ },
+ "test_labels": [
+  "Normal",
+  "Suicidal"
+ ],
+ "models": {
+  "XGBClassifier": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 357,
+      "accuracy": 0.957983193277311,
+      "macro_f1": 0.9555206698063841,
+      "weighted_f1": 0.9578952460104921,
+      "per_class_f1": {
+       "Normal": 0.9659863945578231,
+       "Suicidal": 0.945054945054945
+      },
+      "support": {
+       "Normal": 219,
+       "Suicidal": 138
+      },
+      "confusion": [
+       [
+        213,
+        6
+       ],
+       [
+        9,
+        129
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.957983193277311,
+     "accuracy_ci95": [
+      0.9355742296918768,
+      0.9775910364145658
+     ],
+     "macro_f1": 0.9555206698063841,
+     "macro_f1_ci95": [
+      0.9312347228735401,
+      0.9767227271130577
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.957983193277311,
+    "macro_f1": 0.9555206698063841,
+    "weighted_f1": 0.9578952460104921,
+    "per_class_f1": {
+     "Normal": 0.9659863945578231,
+     "Suicidal": 0.945054945054945
+    },
+    "accuracy_ci95": [
+     0.9355742296918768,
+     0.9775910364145658
+    ],
+    "macro_f1_ci95": [
+     0.9312347228735401,
+     0.9767227271130577
+    ],
+    "published": {
+     "accuracy": 0.9636,
+     "macro_f1": 0.96
+    },
+    "match": {
+     "accuracy": {
+      "published": 0.9636,
+      "reproduced": 0.957983193277311,
+      "abs_diff": 0.0056168067226890495,
+      "within_0.01": true
+     },
+     "macro_f1": {
+      "published": 0.96,
+      "reproduced": 0.9555206698063841,
+      "abs_diff": 0.004479330193615905,
+      "within_0.01": true
+     }
+    },
+    "pred_file": "results\\p1\\pred\\NB08_P0_XGBClassifier.npz"
+   }
+  },
+  "XGBClassifier_hist_default": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 357,
+      "accuracy": 0.957983193277311,
+      "macro_f1": 0.9555206698063841,
+      "weighted_f1": 0.9578952460104921,
+      "per_class_f1": {
+       "Normal": 0.9659863945578231,
+       "Suicidal": 0.945054945054945
+      },
+      "support": {
+       "Normal": 219,
+       "Suicidal": 138
+      },
+      "confusion": [
+       [
+        213,
+        6
+       ],
+       [
+        9,
+        129
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.957983193277311,
+     "accuracy_ci95": [
+      0.9355742296918768,
+      0.9775910364145658
+     ],
+     "macro_f1": 0.9555206698063841,
+     "macro_f1_ci95": [
+      0.9312347228735401,
+      0.9767227271130577
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.957983193277311,
+    "macro_f1": 0.9555206698063841,
+    "weighted_f1": 0.9578952460104921,
+    "per_class_f1": {
+     "Normal": 0.9659863945578231,
+     "Suicidal": 0.945054945054945
+    },
+    "accuracy_ci95": [
+     0.9355742296918768,
+     0.9775910364145658
+    ],
+    "macro_f1_ci95": [
+     0.9312347228735401,
+     0.9767227271130577
+    ],
+    "pred_file": "results\\p1\\pred\\NB08_P0_XGBClassifier_hist_default.npz"
+   }
+  }
+ },
+ "selected_model": "XGBClassifier",
+ "headline": {
+  "model": "XGBClassifier",
+  "accuracy": 0.957983193277311,
+  "accuracy_ci95": [
+   0.9355742296918768,
+   0.9775910364145658
+  ],
+  "macro_f1": 0.9555206698063841,
+  "macro_f1_ci95": [
+   0.9312347228735401,
+   0.9767227271130577
+  ],
+  "weighted_f1": 0.9578952460104921,
+  "per_class_f1": {
+   "Normal": 0.9659863945578231,
+   "Suicidal": 0.945054945054945
+  },
+  "match": {
+   "accuracy": {
+    "published": 0.9636,
+    "reproduced": 0.957983193277311,
+    "abs_diff": 0.0056168067226890495,
+    "within_0.01": true
+   },
+   "macro_f1": {
+    "published": 0.96,
+    "reproduced": 0.9555206698063841,
+    "abs_diff": 0.004479330193615905,
+    "within_0.01": true
+   }
+  }
+ },
+ "published": {
+  "metric": "accuracy",
+  "headline_model": "XGBClassifier",
+  "test_n": 357,
+  "models": {
+   "XGBClassifier": {
+    "accuracy": 0.9636,
+    "macro_f1": 0.96
+   }
+  },
+  "train_accuracy": 0.9748,
+  "per_class_f1": {
+   "Normal": 0.97,
+   "Suicidal": 0.95
+  }
+ },
+ "runtime_seconds": 4.1,
+ "seeds": [
+  0
+ ],
+ "train_accuracy": {
+  "XGBClassifier": 0.9740896358543417,
+  "XGBClassifier_hist_default": 0.9740896358543417
+ },
+ "notebook": "NB08",
+ "condition": "P0",
+ "finished": "2026-11-30 14:32:43",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "xgboost": "3.4.1",
+  "nltk": "3.10.4"
+ }
+}

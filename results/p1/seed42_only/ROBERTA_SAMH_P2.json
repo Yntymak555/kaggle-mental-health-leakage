@@ -1,0 +1,281 @@
+{
+ "condition_text": "P1 after removing exact duplicates (lower-case + whitespace) and grouping near-duplicates (char 5-gram TF-IDF cosine >= 0.90, first 1,500 chars); group-aware stratified 70/10/20, seed 42",
+ "config": {
+  "lr": 2e-05,
+  "bs": 16,
+  "accum": 1,
+  "epochs": 3,
+  "wd": 0.01,
+  "warmup_ratio": 0.06,
+  "max_len": 256,
+  "tag": "ROBERTA_SAMH",
+  "model": "roberta-base, raw statement, plain cross-entropy",
+  "selection": "best epoch by validation macro-F1"
+ },
+ "deviations": [
+  "fine-tuning in fp16 autocast with GradScaler (the notebooks used fp32 on a Kaggle GPU)",
+  "plain PyTorch loop instead of HF Trainer (same optimiser, schedule, clipping, evaluation per epoch)",
+  "dynamic padding per batch instead of padding to the maximum length (identical outputs under the attention mask)",
+  "seeds reduced to [42] by the GPU time budget (protocol: 42, 43, 44 for P1-P3)"
+ ],
+ "seeds": [
+  42
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 35731,
+  "val": 5104,
+  "test": 10209,
+  "unused": 1637,
+  "train_classes": {
+   "0": 2528,
+   "1": 1750,
+   "2": 10560,
+   "3": 11214,
+   "4": 626,
+   "5": 1604,
+   "6": 7449
+  },
+  "val_classes": {
+   "0": 361,
+   "1": 250,
+   "2": 1508,
+   "3": 1602,
+   "4": 90,
+   "5": 229,
+   "6": 1064
+  },
+  "test_classes": {
+   "0": 722,
+   "1": 501,
+   "2": 3017,
+   "3": 3204,
+   "4": 179,
+   "5": 458,
+   "6": 2128
+  }
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Personality disorder",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "RoBERTa_finetuned": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 10209,
+      "accuracy": 0.8521892447840141,
+      "macro_f1": 0.8323784097390329,
+      "weighted_f1": 0.8524291842449722,
+      "per_class_f1": {
+       "Anxiety": 0.8910478834142956,
+       "Bipolar": 0.8591408591408591,
+       "Depression": 0.8030226700251889,
+       "Normal": 0.9626153605506023,
+       "Personality disorder": 0.7464387464387464,
+       "Stress": 0.8029197080291971,
+       "Suicidal": 0.76146364057434
+      },
+      "support": {
+       "Anxiety": 722,
+       "Bipolar": 501,
+       "Depression": 3017,
+       "Normal": 3204,
+       "Personality disorder": 179,
+       "Stress": 458,
+       "Suicidal": 2128
+      },
+      "confusion": [
+       [
+        642,
+        19,
+        14,
+        12,
+        15,
+        18,
+        2
+       ],
+       [
+        31,
+        430,
+        21,
+        1,
+        10,
+        6,
+        2
+       ],
+       [
+        14,
+        30,
+        2391,
+        39,
+        11,
+        18,
+        514
+       ],
+       [
+        11,
+        3,
+        26,
+        3077,
+        0,
+        63,
+        24
+       ],
+       [
+        7,
+        9,
+        17,
+        5,
+        131,
+        8,
+        2
+       ],
+       [
+        13,
+        8,
+        14,
+        31,
+        5,
+        385,
+        2
+       ],
+       [
+        1,
+        1,
+        455,
+        24,
+        0,
+        3,
+        1644
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.8521892447840141,
+     "accuracy_ci95": [
+      0.8452296992849446,
+      0.8595357037907728
+     ],
+     "macro_f1": 0.8323784097390329,
+     "macro_f1_ci95": [
+      0.8205434920050255,
+      0.8437716931604595
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.8521892447840141,
+    "macro_f1": 0.8323784097390329,
+    "weighted_f1": 0.8524291842449722,
+    "per_class_f1": {
+     "Anxiety": 0.8910478834142956,
+     "Bipolar": 0.8591408591408591,
+     "Depression": 0.8030226700251889,
+     "Normal": 0.9626153605506023,
+     "Personality disorder": 0.7464387464387464,
+     "Stress": 0.8029197080291971,
+     "Suicidal": 0.76146364057434
+    },
+    "accuracy_ci95": [
+     0.8452296992849446,
+     0.8595357037907728
+    ],
+    "macro_f1_ci95": [
+     0.8205434920050255,
+     0.8437716931604595
+    ]
+   },
+   "val": {
+    "accuracy": 0.8491379310344828,
+    "macro_f1": 0.8224543090302702
+   },
+   "info": [
+    {
+     "chosen_epoch": 3,
+     "history": [
+      {
+       "epoch": 1,
+       "train_loss": 0.6310069200415215,
+       "seconds": 475.5,
+       "val_loss": 0.4249844551086426,
+       "val_accuracy": 0.8320924764890282,
+       "val_macro_f1": 0.7988716160016492,
+       "selected_so_far": true
+      },
+      {
+       "epoch": 2,
+       "train_loss": 0.36142964895244356,
+       "seconds": 880.0,
+       "val_loss": 0.3879289925098419,
+       "val_accuracy": 0.8422805642633229,
+       "val_macro_f1": 0.8130854549105717,
+       "selected_so_far": true
+      },
+      {
+       "epoch": 3,
+       "train_loss": 0.2659539850537091,
+       "seconds": 1276.4,
+       "val_loss": 0.419525146484375,
+       "val_accuracy": 0.8491379310344828,
+       "val_macro_f1": 0.8224543090302702,
+       "selected_so_far": true
+      }
+     ],
+     "seconds": 1293.7
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\ROBERTA_SAMH_P2_RoBERTa_finetuned.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "RoBERTa_finetuned",
+ "headline": {
+  "model": "RoBERTa_finetuned",
+  "accuracy": 0.8521892447840141,
+  "accuracy_ci95": [
+   0.8452296992849446,
+   0.8595357037907728
+  ],
+  "macro_f1": 0.8323784097390329,
+  "macro_f1_ci95": [
+   0.8205434920050255,
+   0.8437716931604595
+  ],
+  "weighted_f1": 0.8524291842449722,
+  "per_class_f1": {
+   "Anxiety": 0.8910478834142956,
+   "Bipolar": 0.8591408591408591,
+   "Depression": 0.8030226700251889,
+   "Normal": 0.9626153605506023,
+   "Personality disorder": 0.7464387464387464,
+   "Stress": 0.8029197080291971,
+   "Suicidal": 0.76146364057434
+  }
+ },
+ "published": null,
+ "runtime_seconds": 1302.8,
+ "fit_info": [
+  null
+ ],
+ "notebook": "ROBERTA_SAMH",
+ "condition": "P2",
+ "finished": "2026-12-01 02:49:03",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.17.0"
+ }
+}

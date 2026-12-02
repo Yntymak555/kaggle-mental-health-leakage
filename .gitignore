@@ -1,0 +1,10 @@
+# raw and derived data are not redistributed (licences, and the derived caches contain post text)
+data_raw/**/*.zip
+data_raw/**/extracted/
+data_raw/**/*.parquet
+data_raw/**/*.xlsx
+data_raw/**/*.pkl
+data/
+models/
+__pycache__/
+*.log

@@ -1,0 +1,260 @@
+{
+ "condition_text": "P2 dedup + split by recovered source dataset (sources wholly in train or test; test rows whose near-duplicate group touches a training source dropped); validation = group-aware 1/8 of training-source rows",
+ "config": {
+  "lr": 2e-05,
+  "bs": 16,
+  "accum": 1,
+  "epochs": 3,
+  "wd": 0.01,
+  "warmup_ratio": 0.06,
+  "max_len": 256,
+  "tag": "ROBERTA_SAMH",
+  "model": "roberta-base, raw statement, plain cross-entropy",
+  "selection": "best epoch by validation macro-F1"
+ },
+ "deviations": [
+  "fine-tuning in fp16 autocast with GradScaler (the notebooks used fp32 on a Kaggle GPU)",
+  "plain PyTorch loop instead of HF Trainer (same optimiser, schedule, clipping, evaluation per epoch)",
+  "dynamic padding per batch instead of padding to the maximum length (identical outputs under the attention mask)",
+  "seeds reduced to [42] by the GPU time budget (protocol: 42, 43, 44 for P1-P3)"
+ ],
+ "seeds": [
+  42
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 30751,
+  "val": 4393,
+  "test": 15896,
+  "unused": 1641,
+  "train_classes": {
+   "0": 1439,
+   "1": 708,
+   "2": 9909,
+   "3": 8464,
+   "4": 783,
+   "5": 708,
+   "6": 8740
+  },
+  "val_classes": {
+   "0": 206,
+   "1": 101,
+   "2": 1416,
+   "3": 1209,
+   "4": 112,
+   "5": 101,
+   "6": 1248
+  },
+  "test_classes": {
+   "0": 1966,
+   "1": 1692,
+   "2": 3759,
+   "3": 6344,
+   "5": 1482,
+   "6": 653
+  }
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "RoBERTa_finetuned": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 15896,
+      "accuracy": 0.5957473578258682,
+      "macro_f1": 0.49251790688626446,
+      "weighted_f1": 0.6071225263102016,
+      "per_class_f1": {
+       "Anxiety": 0.6748585917690657,
+       "Bipolar": 0.7938883691923917,
+       "Depression": 0.5610667996011964,
+       "Normal": 0.7411753919501237,
+       "Stress": 0.05970149253731343,
+       "Suicidal": 0.12441679626749612
+      },
+      "support": {
+       "Anxiety": 1966,
+       "Bipolar": 1692,
+       "Depression": 3759,
+       "Normal": 6344,
+       "Stress": 1482,
+       "Suicidal": 653
+      },
+      "confusion": [
+       [
+        1730,
+        73,
+        42,
+        9,
+        89,
+        4
+       ],
+       [
+        116,
+        1273,
+        198,
+        7,
+        44,
+        5
+       ],
+       [
+        651,
+        30,
+        2251,
+        281,
+        57,
+        447
+       ],
+       [
+        229,
+        53,
+        896,
+        4042,
+        73,
+        650
+       ],
+       [
+        424,
+        83,
+        618,
+        42,
+        54,
+        50
+       ],
+       [
+        11,
+        3,
+        260,
+        182,
+        10,
+        120
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.5957473578258682,
+     "accuracy_ci95": [
+      0.5881982888777051,
+      0.6038012707599396
+     ],
+     "macro_f1": 0.49251790688626446,
+     "macro_f1_ci95": [
+      0.4859675632825491,
+      0.49979406147723326
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.5957473578258682,
+    "macro_f1": 0.49251790688626446,
+    "weighted_f1": 0.6071225263102016,
+    "per_class_f1": {
+     "Anxiety": 0.6748585917690657,
+     "Bipolar": 0.7938883691923917,
+     "Depression": 0.5610667996011964,
+     "Normal": 0.7411753919501237,
+     "Stress": 0.05970149253731343,
+     "Suicidal": 0.12441679626749612
+    },
+    "accuracy_ci95": [
+     0.5881982888777051,
+     0.6038012707599396
+    ],
+    "macro_f1_ci95": [
+     0.4859675632825491,
+     0.49979406147723326
+    ]
+   },
+   "val": {
+    "accuracy": 0.8135670384702937,
+    "macro_f1": 0.8017953479540437
+   },
+   "info": [
+    {
+     "chosen_epoch": 3,
+     "history": [
+      {
+       "epoch": 1,
+       "train_loss": 0.6202160038565684,
+       "seconds": 343.8,
+       "val_loss": 0.45436424016952515,
+       "val_accuracy": 0.8042340086501252,
+       "val_macro_f1": 0.7695809425823831,
+       "selected_so_far": true
+      },
+      {
+       "epoch": 2,
+       "train_loss": 0.38929466369128657,
+       "seconds": 692.7,
+       "val_loss": 0.46471938490867615,
+       "val_accuracy": 0.8131117687229683,
+       "val_macro_f1": 0.7977737936814562,
+       "selected_so_far": true
+      },
+      {
+       "epoch": 3,
+       "train_loss": 0.3031601019287976,
+       "seconds": 1042.3,
+       "val_loss": 0.4716886281967163,
+       "val_accuracy": 0.8135670384702937,
+       "val_macro_f1": 0.8017953479540437,
+       "selected_so_far": true
+      }
+     ],
+     "seconds": 1062.9
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\ROBERTA_SAMH_P3_RoBERTa_finetuned.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "RoBERTa_finetuned",
+ "headline": {
+  "model": "RoBERTa_finetuned",
+  "accuracy": 0.5957473578258682,
+  "accuracy_ci95": [
+   0.5881982888777051,
+   0.6038012707599396
+  ],
+  "macro_f1": 0.49251790688626446,
+  "macro_f1_ci95": [
+   0.4859675632825491,
+   0.49979406147723326
+  ],
+  "weighted_f1": 0.6071225263102016,
+  "per_class_f1": {
+   "Anxiety": 0.6748585917690657,
+   "Bipolar": 0.7938883691923917,
+   "Depression": 0.5610667996011964,
+   "Normal": 0.7411753919501237,
+   "Stress": 0.05970149253731343,
+   "Suicidal": 0.12441679626749612
+  }
+ },
+ "published": null,
+ "runtime_seconds": 1071.1,
+ "fit_info": [
+  null
+ ],
+ "notebook": "ROBERTA_SAMH",
+ "condition": "P3",
+ "finished": "2026-12-01 03:08:01",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.17.0"
+ }
+}

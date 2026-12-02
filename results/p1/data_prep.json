@@ -1,0 +1,576 @@
+{
+ "SAMH": {
+  "rows_after_dropna": 52681,
+  "dedup": {
+   "n_rows": 52681,
+   "n_unique_norm": 51044,
+   "exact_rows_removed": 1637,
+   "exact_groups_with_dups": 1414,
+   "exact_groups_label_conflict": 22,
+   "exact_rows_in_conflict_groups": 62,
+   "empty_after_norm": 0,
+   "near_pairs_ge_thr": 320,
+   "near_components_size_gt1": 260,
+   "near_rows_grouped": 552,
+   "near_rows_grouped_beyond_first": 292,
+   "near_components_label_conflict": 78,
+   "near_largest_component": 6,
+   "near_threshold": 0.9,
+   "near_chars": 1500,
+   "near_features": 490612,
+   "seconds": 146.3
+  },
+  "P1_sizes": {
+   "train": 36876,
+   "val": 5268,
+   "test": 10537,
+   "unused": 0
+  },
+  "P1_class_by_role": {
+   "train": {
+    "Normal": 11440,
+    "Depression": 10783,
+    "Suicidal": 7456,
+    "Anxiety": 2689,
+    "Bipolar": 1943,
+    "Stress": 1811,
+    "Personality disorder": 754
+   },
+   "val": {
+    "Normal": 1634,
+    "Depression": 1540,
+    "Suicidal": 1065,
+    "Anxiety": 384,
+    "Bipolar": 278,
+    "Stress": 259,
+    "Personality disorder": 108
+   },
+   "test": {
+    "Normal": 3269,
+    "Depression": 3081,
+    "Suicidal": 2131,
+    "Anxiety": 768,
+    "Bipolar": 556,
+    "Stress": 517,
+    "Personality disorder": 215
+   }
+  },
+  "P2_sizes": {
+   "train": 35731,
+   "val": 5104,
+   "test": 10209,
+   "unused": 1637
+  },
+  "P2_class_by_role": {
+   "train": {
+    "Normal": 11214,
+    "Depression": 10560,
+    "Suicidal": 7449,
+    "Anxiety": 2528,
+    "Bipolar": 1750,
+    "Stress": 1604,
+    "Personality disorder": 626
+   },
+   "val": {
+    "Normal": 1602,
+    "Depression": 1508,
+    "Suicidal": 1064,
+    "Anxiety": 361,
+    "Bipolar": 250,
+    "Stress": 229,
+    "Personality disorder": 90
+   },
+   "test": {
+    "Normal": 3204,
+    "Depression": 3017,
+    "Suicidal": 2128,
+    "Anxiety": 722,
+    "Bipolar": 501,
+    "Stress": 458,
+    "Personality disorder": 179
+   }
+  },
+  "P3_sizes": {
+   "train": 30751,
+   "val": 4393,
+   "test": 15896,
+   "unused": 1641
+  },
+  "P3_class_by_role": {
+   "train": {
+    "Depression": 9909,
+    "Suicidal": 8740,
+    "Normal": 8464,
+    "Anxiety": 1439,
+    "Personality disorder": 783,
+    "Stress": 708,
+    "Bipolar": 708
+   },
+   "val": {
+    "Depression": 1416,
+    "Suicidal": 1248,
+    "Normal": 1209,
+    "Anxiety": 206,
+    "Personality disorder": 112,
+    "Stress": 101,
+    "Bipolar": 101
+   },
+   "test": {
+    "Normal": 6344,
+    "Depression": 3759,
+    "Anxiety": 1966,
+    "Bipolar": 1692,
+    "Stress": 1482,
+    "Suicidal": 653
+   }
+  },
+  "P2_cross_split_exact_twins_in_P1": 657,
+  "P2_cross_split_near_groups_in_P1": 769,
+  "source_coverage_all_rows": {
+   "bipolar": {
+    "Bipolar": 1692
+   },
+   "conversations": {
+    "Normal": 3725
+   },
+   "depression_reddit": {
+    "Depression": 3831,
+    "Normal": 3900
+   },
+   "health_anxiety": {
+    "Anxiety": 1967,
+    "Normal": 2
+   },
+   "reddit_mh": {
+    "Anxiety": 1144,
+    "Bipolar": 1085,
+    "Depression": 1202,
+    "Personality disorder": 1077,
+    "Stress": 1099
+   },
+   "students": {
+    "Anxiety": 730,
+    "Normal": 6242
+   },
+   "suicidal_mh": {
+    "Depression": 10371,
+    "Normal": 2,
+    "Stress": 2,
+    "Suicidal": 9993
+   },
+   "suicide_tweets": {
+    "Normal": 1126,
+    "Suicidal": 659
+   },
+   "unmatched": {
+    "Normal": 1346,
+    "Stress": 1486
+   }
+  },
+  "source_coverage_dedup_rows": {
+   "bipolar": {
+    "Bipolar": 1692
+   },
+   "conversations": {
+    "Normal": 3509
+   },
+   "depression_reddit": {
+    "Depression": 3760,
+    "Normal": 3887
+   },
+   "health_anxiety": {
+    "Anxiety": 1966,
+    "Normal": 2
+   },
+   "reddit_mh": {
+    "Anxiety": 936,
+    "Bipolar": 809,
+    "Depression": 974,
+    "Personality disorder": 895,
+    "Stress": 809
+   },
+   "students": {
+    "Anxiety": 709,
+    "Normal": 6164
+   },
+   "suicidal_mh": {
+    "Depression": 10351,
+    "Suicidal": 9988
+   },
+   "suicide_tweets": {
+    "Normal": 1123,
+    "Suicidal": 653
+   },
+   "unmatched": {
+    "Normal": 1335,
+    "Stress": 1482
+   }
+  },
+  "match_type_counts": {
+   "exact": 49847,
+   "none": 2832,
+   "near": 2
+  },
+  "match_ambiguous_rows": 33,
+  "match_ambiguous_resolved_by": {
+   "label": 18,
+   "block": 15
+  },
+  "near_match": {
+   "candidates": 2834,
+   "matched_near": 2,
+   "best_sim_of_unmatched_quantiles": [
+    0.15627677738666534,
+    0.22382816672325134,
+    0.3563344818353653
+   ]
+  },
+  "source_label_consistency": {
+   "students": {
+    "rows": 6972,
+    "status_in_source_label_set": 6972
+   },
+   "suicidal_mh": {
+    "rows": 20368,
+    "status_in_source_label_set": 20364
+   },
+   "conversations": {
+    "rows": 3725,
+    "status_in_source_label_set": 3725
+   },
+   "health_anxiety": {
+    "rows": 1969,
+    "status_in_source_label_set": 1967
+   },
+   "depression_reddit": {
+    "rows": 7731,
+    "status_in_source_label_set": 7731
+   },
+   "suicide_tweets": {
+    "rows": 1785,
+    "status_in_source_label_set": 1785
+   },
+   "bipolar": {
+    "rows": 1692,
+    "status_in_source_label_set": 1692
+   },
+   "reddit_mh": {
+    "rows": 5607,
+    "status_in_source_label_set": 5607
+   }
+  },
+  "text_source_vs_positional_block": {
+   "bipolar": {
+    "bipolar": 1692
+   },
+   "conversations": {
+    "conversations": 3725
+   },
+   "depression_reddit": {
+    "depression_reddit": 7731
+   },
+   "health_anxiety": {
+    "dreaddit_not_downloaded": 2,
+    "health_anxiety": 1967
+   },
+   "reddit_mh": {
+    "reddit_mh": 5607
+   },
+   "students": {
+    "students": 6972
+   },
+   "suicidal_mh": {
+    "dreaddit_not_downloaded": 4,
+    "suicidal_mh": 20364
+   },
+   "suicide_tweets": {
+    "suicide_tweets": 1785
+   },
+   "unmatched": {
+    "dreaddit_not_downloaded": 2832
+   }
+  },
+  "unmatched_rows_by_block": {
+   "dreaddit_not_downloaded": 2832
+  },
+  "unmatched_rows_by_status": {
+   "Stress": 1486,
+   "Normal": 1346
+  },
+  "P3_design": {
+   "test_sources": [
+    "bipolar",
+    "depression_reddit",
+    "health_anxiety",
+    "suicide_tweets",
+    "unmatched"
+   ],
+   "train_sources": [
+    "conversations",
+    "reddit_mh",
+    "students",
+    "suicidal_mh"
+   ],
+   "test_fraction_dedup": 0.31149596426612336,
+   "test_classes": [
+    "Anxiety",
+    "Bipolar",
+    "Depression",
+    "Normal",
+    "Stress",
+    "Suicidal"
+   ],
+   "rule": "all 7 classes in train; 20-35 % of deduplicated rows in test; maximise test classes seen in train; tie -> test share closest to 25 %"
+  },
+  "P3_test_rows_dropped_near_dup_touching_train_sources": 7,
+  "LOSO_folds": [
+   {
+    "source": "bipolar",
+    "test_classes": [
+     "Bipolar"
+    ],
+    "classes_in_train": [
+     "Bipolar"
+    ],
+    "classes_without_training_data": [],
+    "eligible": false
+   },
+   {
+    "source": "conversations",
+    "test_classes": [
+     "Normal"
+    ],
+    "classes_in_train": [
+     "Normal"
+    ],
+    "classes_without_training_data": [],
+    "eligible": false
+   },
+   {
+    "source": "depression_reddit",
+    "test_classes": [
+     "Depression",
+     "Normal"
+    ],
+    "classes_in_train": [
+     "Depression",
+     "Normal"
+    ],
+    "classes_without_training_data": [],
+    "eligible": true
+   },
+   {
+    "source": "health_anxiety",
+    "test_classes": [
+     "Anxiety",
+     "Normal"
+    ],
+    "classes_in_train": [
+     "Anxiety",
+     "Normal"
+    ],
+    "classes_without_training_data": [],
+    "eligible": true
+   },
+   {
+    "source": "reddit_mh",
+    "test_classes": [
+     "Anxiety",
+     "Bipolar",
+     "Depression",
+     "Personality disorder",
+     "Stress"
+    ],
+    "classes_in_train": [
+     "Anxiety",
+     "Bipolar",
+     "Depression",
+     "Stress"
+    ],
+    "classes_without_training_data": [
+     "Personality disorder"
+    ],
+    "eligible": true
+   },
+   {
+    "source": "students",
+    "test_classes": [
+     "Anxiety",
+     "Normal"
+    ],
+    "classes_in_train": [
+     "Anxiety",
+     "Normal"
+    ],
+    "classes_without_training_data": [],
+    "eligible": true
+   },
+   {
+    "source": "suicidal_mh",
+    "test_classes": [
+     "Depression",
+     "Suicidal"
+    ],
+    "classes_in_train": [
+     "Depression",
+     "Suicidal"
+    ],
+    "classes_without_training_data": [],
+    "eligible": true
+   },
+   {
+    "source": "suicide_tweets",
+    "test_classes": [
+     "Normal",
+     "Suicidal"
+    ],
+    "classes_in_train": [
+     "Normal",
+     "Suicidal"
+    ],
+    "classes_without_training_data": [],
+    "eligible": true
+   },
+   {
+    "source": "unmatched",
+    "test_classes": [
+     "Normal",
+     "Stress"
+    ],
+    "classes_in_train": [
+     "Normal",
+     "Stress"
+    ],
+    "classes_without_training_data": [],
+    "eligible": true
+   }
+  ]
+ },
+ "tweets_gargmanas": {
+  "rows": 10314,
+  "dedup": {
+   "n_rows": 10314,
+   "n_unique_norm": 10274,
+   "exact_rows_removed": 40,
+   "exact_groups_with_dups": 22,
+   "exact_groups_label_conflict": 1,
+   "exact_rows_in_conflict_groups": 2,
+   "empty_after_norm": 0,
+   "near_pairs_ge_thr": 35,
+   "near_components_size_gt1": 16,
+   "near_rows_grouped": 39,
+   "near_rows_grouped_beyond_first": 23,
+   "near_components_label_conflict": 0,
+   "near_largest_component": 6,
+   "near_threshold": 0.9,
+   "near_chars": 1500,
+   "near_features": 197094,
+   "seconds": 1.2
+  },
+  "classes": {
+   "0": 8000,
+   "1": 2314
+  },
+  "P1_sizes": {
+   "train": 7219,
+   "val": 1032,
+   "test": 2063,
+   "unused": 0
+  },
+  "P2_sizes": {
+   "train": 7191,
+   "val": 1028,
+   "test": 2055,
+   "unused": 40
+  },
+  "P1_cross_split_exact_groups": 9,
+  "P1_cross_split_near_groups": 17,
+  "keyword_depress": {
+   "label1_rows": 2314,
+   "label1_with_depress": 2305,
+   "label0_rows": 8000,
+   "label0_with_depress": 1
+  }
+ },
+ "depression_reddit": {
+  "rows": 7731,
+  "dedup": {
+   "n_rows": 7731,
+   "n_unique_norm": 7650,
+   "exact_rows_removed": 81,
+   "exact_groups_with_dups": 53,
+   "exact_groups_label_conflict": 0,
+   "exact_rows_in_conflict_groups": 0,
+   "empty_after_norm": 0,
+   "near_pairs_ge_thr": 114,
+   "near_components_size_gt1": 35,
+   "near_rows_grouped": 88,
+   "near_rows_grouped_beyond_first": 53,
+   "near_components_label_conflict": 0,
+   "near_largest_component": 14,
+   "near_threshold": 0.9,
+   "near_chars": 1500,
+   "near_features": 117709,
+   "seconds": 1.8
+  },
+  "classes": {
+   "0": 3900,
+   "1": 3831
+  },
+  "P1_sizes": {
+   "train": 5411,
+   "val": 773,
+   "test": 1547,
+   "unused": 0
+  },
+  "P2_sizes": {
+   "train": 5355,
+   "val": 765,
+   "test": 1530,
+   "unused": 81
+  },
+  "P1_cross_split_exact_groups": 26,
+  "P1_cross_split_near_groups": 42
+ },
+ "suicide_tweets": {
+  "rows": 1785,
+  "dedup": {
+   "n_rows": 1785,
+   "n_unique_norm": 1777,
+   "exact_rows_removed": 8,
+   "exact_groups_with_dups": 8,
+   "exact_groups_label_conflict": 0,
+   "exact_rows_in_conflict_groups": 0,
+   "empty_after_norm": 0,
+   "near_pairs_ge_thr": 10,
+   "near_components_size_gt1": 9,
+   "near_rows_grouped": 19,
+   "near_rows_grouped_beyond_first": 10,
+   "near_components_label_conflict": 0,
+   "near_largest_component": 3,
+   "near_threshold": 0.9,
+   "near_chars": 1500,
+   "near_features": 57762,
+   "seconds": 0.2
+  },
+  "classes": {
+   "0": 1126,
+   "1": 659
+  },
+  "P1_sizes": {
+   "train": 1249,
+   "val": 179,
+   "test": 357,
+   "unused": 0
+  },
+  "P2_sizes": {
+   "train": 1243,
+   "val": 178,
+   "test": 356,
+   "unused": 8
+  },
+  "P1_cross_split_exact_groups": 5,
+  "P1_cross_split_near_groups": 11
+ },
+ "seconds": 250.9
+}

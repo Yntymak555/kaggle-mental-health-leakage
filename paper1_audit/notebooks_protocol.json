@@ -1,0 +1,1752 @@
+[
+  {
+    "id": "NB01",
+    "ref": "annastasy/mental-health-sentiment-analysis-nlp-ml",
+    "url": "https://www.kaggle.com/code/annastasy/mental-health-sentiment-analysis-nlp-ml",
+    "title": "Mental Health Sentiment Analysis | NLP | ML",
+    "author": "Anna Balatska (annastasy); collaborator Rabie El Kharoua",
+    "exists_checked_2026_11_30": true,
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083",
+    "kaggle_record": {
+      "current_version_number": 2,
+      "total_versions": 2,
+      "current_version_date": "2024-08-29T17:11:07Z",
+      "votes": 401,
+      "forks": 463,
+      "medal": "GOLD",
+      "licence": "Apache 2.0 (page footer: 'This Notebook has been released under the Apache 2.0 open source license.')"
+    },
+    "runtime_environment": {
+      "accelerator": "NVIDIA Tesla T4 (Kaggle)",
+      "kaggle_docker_image_version_id": 30762,
+      "python": "3.10.14 (notebook metadata)",
+      "run_time_seconds": 1138.6,
+      "library_versions": "not shown (Kaggle image of Aug 2024)",
+      "reimplementation_note": "XGBClassifier(tree_method='gpu_hist') is removed in xgboost>=2.0; use tree_method='hist', device='cuda' (same algorithm)."
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df = pd.read_csv('/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv', index_col=0)",
+      "columns_used": [
+        "statement",
+        "status"
+      ],
+      "shown_shape": "53043 rows (df.info: Index: 53043 entries; statement 52681 non-null; status 53043 non-null)",
+      "shown_describe": "statement: count 52681, unique 51073, the most frequent statement occurs 22 times; status: unique 7, top Normal freq 16351"
+    },
+    "row_dropping_dedup": {
+      "code": "df.dropna(inplace = True)",
+      "effect_shown": "362 NaN statements removed -> 52681 rows",
+      "dedup": "none (51073 unique statements among 52681 -> 1608 exact duplicate rows remain)"
+    },
+    "class_counts_shown_after_dropna": {
+      "Normal": 16343,
+      "Depression": 15404,
+      "Suicidal": 10652,
+      "Anxiety": 3841,
+      "Bipolar": 2777,
+      "Stress": 2587,
+      "Personality disorder": 1077
+    },
+    "added_features": [
+      "df['num_of_characters'] = df['statement'].str.len()",
+      "df['num_of_sentences'] = df['statement'].apply(lambda x: len(nltk.sent_tokenize(x)))",
+      "computed on the raw (original-case) statement before cleaning; later hstack-ed unscaled to TF-IDF"
+    ],
+    "cleaning_steps_in_order": [
+      "1. df.rename(columns={'statement': 'original_statement'}, inplace=True); df['statement']=df['original_statement'].str.lower()",
+      "2. remove_patterns(): re.sub(r'http[s]?://\\S+', '', text); re.sub(r'\\[.*?\\]\\(.*?\\)', '', text); re.sub(r'@\\w+', '', text); re.sub(r'[^\\w\\s]', '', text); text.strip()",
+      "3. df['tokens'] = df['statement'].apply(word_tokenize)   (nltk)",
+      "4. stemmer = PorterStemmer(); df['tokens_stemmed'] = df['tokens'].apply(lambda t: ' '.join(stemmer.stem(str(token)) for token in t))",
+      "5. stop words NOT removed (markdown says they are kept on purpose)"
+    ],
+    "label_mapping": {
+      "code": "lbl_enc = LabelEncoder(); y = lbl_enc.fit_transform(y.values)",
+      "classes_kept": "all 7: Anxiety, Bipolar, Depression, Normal, Personality disorder, Stress, Suicidal (alphabetical LabelEncoder order)"
+    },
+    "features_X": "X = df[['tokens_stemmed', 'num_of_characters', 'num_of_sentences']]",
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=101)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 101,
+      "stratify": "none",
+      "position": "BEFORE vectorizer fitting and BEFORE oversampling (correct order)",
+      "sizes_shown": "train 42144 (X_train_combined.shape (42144, 50002)); test 10537 (support in classification_report)"
+    },
+    "validation_set": "none; no separate validation split",
+    "vectorizer": {
+      "code": "vectorizer = TfidfVectorizer(ngram_range=(1, 2), max_features=50000)\nX_train_tfidf = vectorizer.fit_transform(X_train['tokens_stemmed'])\nX_test_tfidf = vectorizer.transform(X_test['tokens_stemmed'])",
+      "fitted_on": "train only",
+      "extra_features": "X_train_combined = hstack([X_train_tfidf, X_train_num]) with X_train_num = X_train[['num_of_characters', 'num_of_sentences']].values (raw counts, not scaled)",
+      "shown": "Number of feature words:  50000; X_train_combined.shape (42144, 50002)"
+    },
+    "resampling": {
+      "code": "ros = RandomOverSampler(random_state=101)\nX_train_resampled, y_train_resampled = ros.fit_resample(X_train_combined, y_train)",
+      "applied_to": "training matrix only (after split, after TF-IDF)",
+      "shown": "X_train_resampled.shape (91742, 50002)"
+    },
+    "models": [
+      {
+        "name": "Bernoulli Naive Bayes",
+        "code": "BernoulliNB(alpha=0.1, binarize=0.0)"
+      },
+      {
+        "name": "Decision Tree",
+        "code": "DecisionTreeClassifier(max_depth=9, min_samples_split=5, random_state=101)"
+      },
+      {
+        "name": "Logistic Regression",
+        "code": "LogisticRegression(solver='liblinear', penalty='l1', C=10, random_state=101)"
+      },
+      {
+        "name": "XGB",
+        "code": "XGBClassifier(learning_rate=0.2, max_depth=7, n_estimators=500, random_state=101, tree_method='gpu_hist')"
+      }
+    ],
+    "hyperparameter_selection": "code comment: 'The hyperparameters for these classifiers were chosen after performing GridSearchCV to optimize performance.' GridSearchCV is imported but never run in the notebook; the data used for the search is not shown.",
+    "training_loop": "for name, clf in classifiers.items(): clf.fit(X_train_resampled, y_train_resampled); y_pred = clf.predict(X_test_combined)",
+    "early_stopping": "none",
+    "eval_set_or_validation_data": "none passed; XGB has no eval_set",
+    "class_weights": "none (imbalance handled by RandomOverSampler on train)",
+    "metrics_reported": {
+      "source": "stdout log of version 2 (also visible in rendered notebook)",
+      "test_n": 10537,
+      "Bernoulli Naive Bayes": {
+        "accuracy": 0.6412641169213249,
+        "macro_f1": 0.59,
+        "weighted_f1": 0.63
+      },
+      "Decision Tree": {
+        "accuracy": 0.6182025244376957,
+        "macro_f1": 0.56,
+        "weighted_f1": 0.62
+      },
+      "Logistic Regression": {
+        "accuracy": 0.7645439878523299,
+        "macro_f1": 0.74,
+        "weighted_f1": 0.76
+      },
+      "XGB": {
+        "accuracy": 0.8081047736547404,
+        "macro_f1": 0.79,
+        "weighted_f1": 0.81,
+        "per_class_f1": {
+          "Anxiety": 0.84,
+          "Bipolar": 0.85,
+          "Depression": 0.75,
+          "Normal": 0.93,
+          "Personality disorder": 0.75,
+          "Stress": 0.72,
+          "Suicidal": 0.71
+        }
+      },
+      "headline": "best = XGB, accuracy 0.808 on the held-out 20 %"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "duplicates across split",
+        "line": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=101)",
+        "detail": "no deduplication; df.describe() shows 51073 unique of 52681 statements (1608 exact duplicate rows; the most frequent text occurs 22 times). Identical texts can fall in both train and test. Near-duplicates (after lowercasing/punctuation removal/stemming) are more numerous and not checked."
+      },
+      {
+        "pattern": "test set used for model selection",
+        "line": "for name, clf in classifiers.items(): ... y_pred = clf.predict(X_test_combined); accuracy = accuracy_score(y_test, y_pred)",
+        "detail": "four classifiers compared on the test set and the best (XGB) reported; no validation set."
+      },
+      {
+        "pattern": "hyperparameters tuned on unknown data",
+        "line": "# Note: The hyperparameters for these classifiers were chosen after performing GridSearchCV to optimize performance.",
+        "detail": "search not shown; cannot exclude that it used the test split."
+      },
+      {
+        "pattern": "resampling before split",
+        "line": "n/a",
+        "detail": "NOT present: RandomOverSampler is applied after the split, on train only."
+      },
+      {
+        "pattern": "vectorizer fitted on all data",
+        "line": "n/a",
+        "detail": "NOT present: TF-IDF fit on X_train only."
+      },
+      {
+        "pattern": "target-derived features",
+        "line": "n/a",
+        "detail": "none; num_of_characters/num_of_sentences are text-derived, not label-derived."
+      }
+    ],
+    "p0_reimplementation_notes": "Reproduce exactly: dropna -> lower -> remove_patterns -> word_tokenize -> PorterStemmer -> split 80/20 rs=101 (no stratify) -> TF-IDF(1,2) max_features 50000 fit on train -> hstack two raw count features -> RandomOverSampler(rs=101) on train -> 4 classifiers. nltk 'punkt' (or 'punkt_tab' for nltk>=3.9) needed for sent_tokenize/word_tokenize. Expected XGB acc 0.808.",
+    "p1_notes": "Already split-first, TF-IDF and ROS on train only. Add a validation split carved from train for choosing among the 4 classifiers; report the selected one on test once.",
+    "notes": "API lastRunTime field shows 2026-11-27 but the current version run (v2) is dated 2024-08-29; the 2026 timestamp is not a new version.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB02",
+    "ref": "kingabzpro/fine-tune-llama-3-1-for-text-classification",
+    "url": "https://www.kaggle.com/code/kingabzpro/fine-tune-llama-3-1-for-text-classification",
+    "title": "Fine-tune Llama 3.1 for Text Classification",
+    "author": "Abid Ali Awan (kingabzpro)",
+    "exists_checked_2026_11_30": true,
+    "rerun_status": "LLM, Colab only : record only, not re-run. Note: the Kaggle record shows this version was executed on a Kaggle GPU ('GPU' accelerator, 6048 s run), not on Colab; it needs the gated Llama-3.1-8B-Instruct weights and a W&B secret.",
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083; model metaresearch/llama-3.1/Transformers/8b-instruct/1",
+    "kaggle_record": {
+      "current_version_number": 7,
+      "total_versions": 7,
+      "current_version_date": "2024-07-28T09:52:42Z",
+      "votes": 312,
+      "forks": 433,
+      "medal": "SILVER",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "Kaggle GPU (type shown only as 'GPU')",
+      "kaggle_docker_image_version_id": 30747,
+      "python": "3.10.13 (notebook metadata)",
+      "run_time_seconds": 6048.3,
+      "library_versions": "pip install -U bitsandbytes transformers accelerate peft trl (latest on 2024-07-28; exact versions not shown); wandb 0.17.4 (log)"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df = pd.read_csv(\"/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv\",index_col = \"Unnamed: 0\")",
+      "columns_used": [
+        "statement",
+        "status"
+      ]
+    },
+    "row_dropping_dedup": {
+      "code": "df = df[(df.status != \"Personality disorder\") & (df.status != \"Stress\") & (df.status != \"Suicidal\")]",
+      "nan_handling": "none (no dropna; NaN statements would enter prompts as 'nan')",
+      "dedup": "none"
+    },
+    "label_mapping": {
+      "code": "df.loc[:,'status'] = df.loc[:,'status'].str.replace('Bi-Polar','Bipolar')",
+      "classes_kept": [
+        "Normal",
+        "Depression",
+        "Anxiety",
+        "Bipolar"
+      ],
+      "eval_mapping": "labels = [\"Normal\", \"Depression\", \"Anxiety\", \"Bipolar\"]; unparsable generations -> 'none' -> -1"
+    },
+    "subsampling": "df = df.sample(frac=1, random_state=85).reset_index(drop=True).head(3000)",
+    "cleaning_steps_in_order": [
+      "none (raw statement inserted into prompt)"
+    ],
+    "prompt_template_train": "Classify the text into Normal, Depression, Anxiety, Bipolar, and return the answer as the corresponding mental health disorder label.\\ntext: {statement}\\nlabel: {status}",
+    "split": {
+      "code": "train_end = int(0.8 * len(df)); eval_end = train_end + int(0.1 * len(df)); X_train = df[:train_end]; X_eval = df[train_end:eval_end]; X_test = df[eval_end:]",
+      "function": "positional slicing after shuffle (random_state=85)",
+      "sizes": "2400 / 300 / 300",
+      "stratify": "none",
+      "position": "before any training; no resampling"
+    },
+    "validation_set": "X_eval (300 rows) passed as eval_dataset; eval_strategy='steps', eval_steps=0.2 -> eval loss logged only; no load_best_model_at_end, no early stopping",
+    "resampling": "none",
+    "tokenizer": "AutoTokenizer.from_pretrained('/kaggle/input/llama-3.1/transformers/8b-instruct/1'); pad_token_id = eos_token_id; max_seq_length=512",
+    "models": [
+      {
+        "name": "Llama-3.1-8B-Instruct, 4-bit QLoRA via trl.SFTTrainer",
+        "quantization": "BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_use_double_quant=False, bnb_4bit_quant_type=\"nf4\", bnb_4bit_compute_dtype=\"float16\")",
+        "lora": "LoraConfig(lora_alpha=16, lora_dropout=0, r=64, bias=\"none\", task_type=\"CAUSAL_LM\", target_modules=all Linear4bit modules except lm_head)",
+        "training_arguments": "num_train_epochs=1, per_device_train_batch_size=1, gradient_accumulation_steps=8, gradient_checkpointing=True, optim=\"paged_adamw_32bit\", learning_rate=2e-4, weight_decay=0.001, fp16=True, max_grad_norm=0.3, max_steps=-1, warmup_ratio=0.03, lr_scheduler_type=\"cosine\", eval_strategy=\"steps\", eval_steps=0.2, report_to=\"wandb\"",
+        "sft": "SFTTrainer(..., dataset_text_field=\"text\", max_seq_length=512, packing=False, dataset_kwargs={add_special_tokens: False, append_concat_token: False})",
+        "inference": "pipeline('text-generation', max_new_tokens=2, temperature=0.1); answer = text after 'label:'; first category name contained in answer"
+      }
+    ],
+    "early_stopping": "none",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "stdout log",
+      "test_n": 300,
+      "test_support": {
+        "Normal": 143,
+        "Depression": 115,
+        "Anxiety": 27,
+        "Bipolar": 15
+      },
+      "before_fine_tuning_zero_shot": {
+        "accuracy": 0.79,
+        "macro_f1": 0.73,
+        "weighted_f1": 0.79
+      },
+      "after_fine_tuning": {
+        "accuracy": 0.913,
+        "macro_f1": 0.87,
+        "weighted_f1": 0.91,
+        "per_class_accuracy": {
+          "Normal": 0.972,
+          "Depression": 0.913,
+          "Anxiety": 0.667,
+          "Bipolar": 0.8
+        },
+        "confusion_matrix": [
+          [
+            139,
+            3,
+            1,
+            0
+          ],
+          [
+            5,
+            105,
+            5,
+            0
+          ],
+          [
+            6,
+            3,
+            18,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            12
+          ]
+        ]
+      }
+    },
+    "leakage_flags": [
+      {
+        "pattern": "duplicates across split",
+        "line": "df = df.sample(frac=1, random_state=85).reset_index(drop=True).head(3000)",
+        "detail": "no deduplication before slicing; SAMH has exact duplicates (1608 rows in the full file), so some test prompts may have identical training prompts. Expected to be few in a 3000-row sample."
+      },
+      {
+        "pattern": "label/class restriction",
+        "line": "df = df[(df.status != \"Personality disorder\") & (df.status != \"Stress\") & (df.status != \"Suicidal\")]",
+        "detail": "4-class problem without Suicidal; not comparable to 7-class accuracies."
+      },
+      {
+        "pattern": "test used for model selection",
+        "line": "n/a",
+        "detail": "not present: single fine-tuning run, eval split only logged."
+      },
+      {
+        "pattern": "small test set",
+        "line": "X_test = df[eval_end:]",
+        "detail": "300 rows; 95 % CI of accuracy roughly +/-3 points."
+      }
+    ],
+    "p0_reimplementation_notes": "Not planned for re-run (LLM). If attempted: 4-bit NF4 8B + LoRA r=64, seq 512, batch 1 is near the 8 GB limit; trl API changed (SFTConfig replaces dataset_text_field/max_seq_length args; transformers 5.x renames several args).",
+    "conditions_applicable": "record only (LLM); not re-run",
+    "data_and_models_needed": "SAMH Combined Data.csv; meta-llama/Llama-3.1-8B-Instruct weights (gated) - not needed for the audit",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB03",
+    "ref": "sahityasetu/sentiment-analysis-for-mental-health-monitoring",
+    "url": "https://www.kaggle.com/code/sahityasetu/sentiment-analysis-for-mental-health-monitoring",
+    "title": "Sentiment Analysis for Mental Health Monitoring",
+    "author": "Sahitya Setu (sahityasetu)",
+    "exists_checked_2026_11_30": true,
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083",
+    "kaggle_record": {
+      "current_version_number": 5,
+      "total_versions": 5,
+      "current_version_date": "2024-07-30T14:38:54Z",
+      "votes": 298,
+      "forks": 316,
+      "medal": "SILVER",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "none (CPU)",
+      "kaggle_docker_image_version_id": 30746,
+      "python": "3.10.13 (notebook metadata)",
+      "run_time_seconds": 566.1,
+      "library_versions": "not shown; uses spacy en_core_web_sm, nltk, imblearn, sklearn (Kaggle image of July 2024)"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df=pd.read_csv('/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv',index_col=0)",
+      "columns_used": [
+        "statement",
+        "status"
+      ]
+    },
+    "row_dropping_dedup": {
+      "code": "df = df.dropna()",
+      "effect_shown": "statement NaN 362 -> 0; df.info: 52681 entries",
+      "dedup": "none",
+      "subsampling": "sample_size = 20000\ndf_sample = df.sample(n=sample_size, random_state=1)",
+      "note": "IQR outlier filter (filtered_df) is computed for a plot only and NOT used for modelling"
+    },
+    "class_counts_shown_after_dropna": {
+      "Normal": 16343,
+      "Depression": 15404,
+      "Suicidal": 10652,
+      "Anxiety": 3841,
+      "Bipolar": 2777,
+      "Stress": 2587,
+      "Personality disorder": 1077
+    },
+    "cleaning_steps_in_order": [
+      "1. text = text.lower()",
+      "2. text = text.translate(str.maketrans('', '', string.punctuation))",
+      "3. doc = nlp(text) with nlp = spacy.load(\"en_core_web_sm\")",
+      "4. tokens = [token.lemma_ for token in doc if not token.is_stop]  (spaCy lemma + spaCy stop-word removal; the NLTK stopwords/WordNetLemmatizer objects are created but not used)",
+      "5. ' '.join(tokens); applied in parallel with multiprocessing.Pool over np.array_split(df_sample, cpu_count())"
+    ],
+    "label_mapping": {
+      "code": "sentiment = df_sample['status'] (string labels, no encoding)",
+      "classes_kept": "all 7"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(processedtext, sentiment, test_size=0.05, random_state=0)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.05,
+      "random_state": 0,
+      "stratify": "none",
+      "position": "after 20000-row subsample and text cleaning (row-wise, no fitting); BEFORE TF-IDF fit and BEFORE SMOTE",
+      "sizes_shown": "X_train size: 19000; X_test size: 1000"
+    },
+    "validation_set": "none held out; 5-fold GridSearchCV run on the SMOTE-resampled training matrix",
+    "vectorizer": {
+      "code": "vectoriser = TfidfVectorizer(ngram_range=(1,2), max_features=500000)\nvectoriser.fit(X_train)",
+      "fitted_on": "train only (19000 rows)",
+      "shown": "No. of feature_words:  456995"
+    },
+    "resampling": {
+      "code": "smote = SMOTE(random_state=0)\nX_train_resampled, y_train_resampled = smote.fit_resample(X_train, y_train)",
+      "applied_to": "TF-IDF training matrix only (after split)",
+      "parameters": "default k_neighbors=5, sampling_strategy='auto' (all minority classes up to majority)"
+    },
+    "models": [
+      {
+        "name": "BernoulliNB tuned by GridSearchCV",
+        "code": "param_grid = {'alpha': [0.1, 0.5, 1.0, 5.0, 10.0]}\ngrid_search = GridSearchCV(estimator=BernoulliNB(), param_grid=param_grid, cv=5, scoring='accuracy')\ngrid_search.fit(X_train_resampled, y_train_resampled)\nbest_bnb = grid_search.best_estimator_\nbest_bnb.fit(X_train_resampled, y_train_resampled)",
+        "selected": "Best Parameters: {'alpha': 0.1}"
+      }
+    ],
+    "unused_imports": "LogisticRegression, GaussianNB, lightgbm, tensorflow/keras are imported but never trained",
+    "early_stopping": "none",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "stdout log of version 5",
+      "cv_best_score_on_smote_data": 0.8089163642783213,
+      "test_n": 1000,
+      "test_accuracy": 0.56,
+      "test_macro_f1": 0.38,
+      "test_weighted_f1": 0.51,
+      "per_class_f1": {
+        "Anxiety": 0.42,
+        "Bipolar": 0.07,
+        "Depression": 0.55,
+        "Normal": 0.7,
+        "Personality disorder": 0.37,
+        "Stress": 0.18,
+        "Suicidal": 0.39
+      },
+      "markdown_claim": "we got only 56 percent accuracy from the model BernoulliNB"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "resampling before cross-validation (CV estimate inflated)",
+        "line": "grid_search.fit(X_train_resampled, y_train_resampled)",
+        "detail": "SMOTE is applied to the whole training matrix and then 5-fold CV is run on it, so synthetic minority points built from neighbours sit in the validation folds. Best CV score 0.809 vs 0.56 on the untouched 1000-row test split. The test number itself is not affected."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "X_train, X_test, y_train, y_test = train_test_split(processedtext, sentiment, test_size=0.05, random_state=0)",
+        "detail": "no deduplication; exact and near-duplicates in SAMH can occur in both splits."
+      },
+      {
+        "pattern": "vectorizer fitted on all data",
+        "line": "n/a",
+        "detail": "NOT present: vectoriser.fit(X_train)."
+      },
+      {
+        "pattern": "resampling before split",
+        "line": "n/a",
+        "detail": "NOT present for the test split (SMOTE after split)."
+      }
+    ],
+    "p0_reimplementation_notes": "dropna -> sample 20000 rows rs=1 -> spaCy en_core_web_sm lower/punct/lemma/stop -> split 95/5 rs=0 -> TF-IDF(1,2) max 500000 fit on train -> SMOTE(rs=0) on train -> GridSearchCV(BernoulliNB, alpha grid, cv=5, accuracy) on SMOTE data -> test. Multiprocessing order is preserved by pool.map, so serial processing gives the same result. Expected: CV 0.809, test acc 0.56.",
+    "p1_notes": "Put SMOTE inside an imblearn Pipeline so it is fitted per CV fold; report both the corrected CV score and the test score.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; spaCy en_core_web_sm; P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB04",
+    "ref": "muhammadfaizan65/sentiment-analysis-for-mental-health-nlp",
+    "url": "https://www.kaggle.com/code/muhammadfaizan65/sentiment-analysis-for-mental-health-nlp",
+    "title": "Sentiment Analysis for Mental Health - NLP",
+    "author": "Muhammad Faizan (muhammadfaizan65)",
+    "exists_checked_2026_11_30": true,
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083",
+    "kaggle_record": {
+      "current_version_number": 3,
+      "total_versions": 3,
+      "current_version_date": "2024-07-16T13:08:35Z",
+      "votes": 223,
+      "forks": 197,
+      "medal": "SILVER",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "none (CPU)",
+      "kaggle_docker_image_version_id": 30746,
+      "python": "3.10.13 (notebook metadata)",
+      "run_time_seconds": 1767.2,
+      "library_versions": "not shown; textblob version not shown",
+      "log_timing": "stdout up to nltk downloads at 13 s; first result line at 1730 s; LogisticRegression ConvergenceWarnings (lbfgs, max_iter=1000) at 1047, 1176, 1308, 1444, 1576, 1730 s"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df = pd.read_csv(path)   # path = '/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv' (no index_col; 'Unnamed: 0' column kept but unused)",
+      "columns_used": [
+        "statement",
+        "status"
+      ],
+      "shown": "RangeIndex: 53043 entries; statement 52681 non-null; Missing Values: statement 362"
+    },
+    "row_dropping_dedup": {
+      "code": "df['statement'] = df['statement'].fillna('')",
+      "effect": "362 NaN statements kept as empty strings with their labels; no rows dropped; no dedup"
+    },
+    "cleaning_steps_in_order": [
+      "1. text.lower()",
+      "2. re.sub(r'\\[.*?\\]', '', text)   # text in square brackets",
+      "3. re.sub(r'https?://\\S+|www\\.\\S+', '', text)",
+      "4. re.sub(r'<.*?>+', '', text)",
+      "5. re.sub(r'[%s]' % re.escape(string.punctuation), '', text)",
+      "6. re.sub(r'\\n', '', text)",
+      "7. re.sub(r'\\w*\\d\\w*', '', text)",
+      "8. tokens = word_tokenize(text); drop nltk English stopwords; ' '.join(tokens)",
+      "9. after augmentation the same two functions are re-applied to the concatenated df (cell 11)"
+    ],
+    "augmentation": {
+      "code": "def augment_text(text):\n    try:\n        blob = TextBlob(text)\n        translated = blob.translate(to='fr').translate(to='en')\n        return str(translated)\n    except Exception as e:\n        return text\n\ndf['augmented_statement'] = df['statement'].apply(augment_text)\naugmented_df = df[['statement', 'status']].copy()\naugmented_df['statement'] = df['augmented_statement']\ndf = pd.concat([df, augmented_df])",
+      "method": "back-translation en->fr->en with TextBlob.translate (Google endpoint); on any exception the original text is returned",
+      "applied_to": "ALL 53043 rows, BEFORE the split; dataset doubled to 106086 rows (test support 21218 = 20 % of 106086 confirms this)",
+      "did_translation_work": "not shown. Evidence that it mostly did not: TextBlob.translate was deprecated (0.16) and later removed; the whole notebook ran in 1767 s, of which >680 s were the LogisticRegression grid search, which leaves far too little time for 53043 online round-trip translations. The silent except branch then returns the original text, so the 'augmented' half is most likely an exact copy of the original half. This is an inference, not shown in the notebook."
+    },
+    "label_mapping": {
+      "code": "y = df['status'] (string labels)",
+      "classes_kept": "all 7"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "AFTER augmentation/duplication of the whole dataset; BEFORE TF-IDF fitting",
+      "sizes_shown": "test support total 21218"
+    },
+    "validation_set": "none held out; GridSearchCV cv=5 on the (augmented) training split",
+    "vectorizer": {
+      "code": "vectorizer = TfidfVectorizer(max_features=10000)\nX_train_tfidf = vectorizer.fit_transform(X_train)\nX_test_tfidf = vectorizer.transform(X_test)",
+      "fitted_on": "train split only (but train already contains twins of test rows)"
+    },
+    "models": [
+      {
+        "name": "LogisticRegression tuned by GridSearchCV",
+        "code": "param_grid = {'C': [0.01, 0.1, 1, 10, 100]}\nmodel = LogisticRegression(max_iter=1000)\ngrid_search = GridSearchCV(model, param_grid, cv=5, scoring='accuracy')\ngrid_search.fit(X_train_tfidf, y_train)\nbest_model = grid_search.best_estimator_",
+        "defaults": "solver lbfgs, multinomial (sklearn default for multiclass), penalty l2",
+        "selected": "Best Parameters: {'C': 100}  (largest C in grid, i.e. weakest regularisation; consistent with memorising duplicated rows)"
+      }
+    ],
+    "early_stopping": "none",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "stdout log of version 3",
+      "test_n": 21218,
+      "accuracy": 0.867942313130361,
+      "macro_f1": 0.87,
+      "weighted_f1": 0.87,
+      "per_class_f1": {
+        "Anxiety": 0.92,
+        "Bipolar": 0.91,
+        "Depression": 0.83,
+        "Normal": 0.94,
+        "Personality disorder": 0.83,
+        "Stress": 0.87,
+        "Suicidal": 0.78
+      },
+      "test_support": {
+        "Anxiety": 1562,
+        "Bipolar": 1150,
+        "Depression": 6182,
+        "Normal": 6571,
+        "Personality disorder": 447,
+        "Stress": 1047,
+        "Suicidal": 4259
+      }
+    },
+    "leakage_flags": [
+      {
+        "pattern": "augmentation before split (row duplication)",
+        "line": "df = pd.concat([df, augmented_df])  ...  X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)",
+        "detail": "every text appears twice (original + back-translation, most likely an exact copy); after a random 80/20 split about 80 % of test rows have their twin in the training split. Same twin effect inside the 5 CV folds, so the C selection is biased toward C=100."
+      },
+      {
+        "pattern": "duplicates across split (original)",
+        "line": "train_test_split(...)",
+        "detail": "no dedup of the original SAMH duplicates either; empty strings from fillna('') appear at least 724 times across both halves."
+      },
+      {
+        "pattern": "vectorizer fitted on all data",
+        "line": "n/a",
+        "detail": "NOT present: TF-IDF fit on X_train only."
+      },
+      {
+        "pattern": "test used for model selection",
+        "line": "n/a",
+        "detail": "NOT present: C chosen by CV on train."
+      }
+    ],
+    "p0_reimplementation_notes": "Two P0 variants are needed because the augmentation outcome is not shown: P0a (most likely what ran) augmented_statement = statement (exact copy, i.e. TextBlob call fails); P0b real back-translation en->fr->en with an offline MT model (e.g. Helsinki-NLP/opus-mt-en-fr and opus-mt-fr-en) to emulate the intended pipeline. Then preprocess -> split 80/20 rs=42 -> TF-IDF max_features 10000 -> GridSearchCV LR. Expected P0a accuracy close to 0.868.",
+    "p1_notes": "Split the original 53043 rows first; augment only the training part (if at all); TF-IDF and CV on train only; fillna('') rows should be dropped.",
+    "conditions_applicable": "P0 (variants P0a exact-copy augmentation, P0b real back-translation), P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; for P0b an offline en->fr and fr->en MT model; P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB05",
+    "ref": "yashuchauhan/mental-health-eda-modelling-bert-94-accuracy",
+    "url": "https://www.kaggle.com/code/yashuchauhan/mental-health-eda-modelling-bert-94-accuracy",
+    "title": "Mental Health-EDA+Modelling-BERT-94% Accuracy",
+    "author": "Yashu Chauhan (yashuchauhan)",
+    "exists_checked_2026_11_30": true,
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083",
+    "kaggle_record": {
+      "current_version_number": 4,
+      "total_versions": 4,
+      "current_version_date": "2024-08-23T09:31:34Z",
+      "votes": 47,
+      "forks": 79,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "NVIDIA Tesla T4 (Kaggle)",
+      "kaggle_docker_image_version_id": 30747,
+      "python": "3.10.13 (notebook metadata)",
+      "run_time_seconds": 1728.3,
+      "library_versions": "pip install tensorflow==2.15.0 tensorflow-text==2.15.0 tensorflow-hub==0.16.1 (pinned in notebook); xgboost version not shown (early_stopping_rounds passed to fit(), so xgboost<2.0 API)",
+      "timing_shown": "train embeddings 1075/1075 batches 328 s; test embeddings 269/269 batches 85 s"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df = pd.read_csv('/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv'); df.drop('Unnamed: 0',axis=1,inplace =True)",
+      "columns_used": [
+        "statement",
+        "status"
+      ],
+      "shown": "RangeIndex: 53043 entries; statement 52681 non-null; null count 362"
+    },
+    "row_dropping_dedup": {
+      "code": "df.dropna(inplace = True)",
+      "dedup": "none. The notebook itself shows df.describe(): unique 51073 of 52681 and shows that the most frequent text occurs 22 times (all Normal), but keeps duplicates",
+      "subsampling": "df_sample = df.sample(n=20000,random_state=2024)"
+    },
+    "unused_features": "statement_length, num_words, avg_word_length, vocabulary_size are computed and log-transformed but NOT used by the model",
+    "cleaning_steps_in_order": [
+      "none on the text (raw statement fed to the TF-Hub BERT preprocessor, which lower-cases and WordPiece-tokenises)"
+    ],
+    "label_mapping": {
+      "code": "label_ordered = df['status'].value_counts().index\nlabel_ordered = {k:i for i,k in enumerate(label_ordered,0)}\ndf['status'] = df['status'].map(label_ordered)",
+      "resulting_codes": {
+        "Normal": 0,
+        "Depression": 1,
+        "Suicidal": 2,
+        "Anxiety": 3,
+        "Bipolar": 4,
+        "Stress": 5,
+        "Personality disorder": 6
+      },
+      "classes_kept": "all 7"
+    },
+    "resampling": {
+      "code": "majority_size = len(df_sample[df_sample['status']==0])\ndef resampling(df):\n  minority_resample = resample(df,replace=True, n_samples=majority_size,random_state=22)\n  return minority_resample\ndf_sample_1 = resampling(df_sample[df_sample['status']==1]) ... df_sample_6 = resampling(df_sample[df_sample['status']==6])\ndf_new =pd.concat([df_sample[df_sample['status']==0],df_sample_1,...,df_sample_6], axis=0).reset_index(drop=True)",
+      "method": "sklearn.utils.resample with replacement (random oversampling) of each minority class to the majority count",
+      "applied_to": "the whole 20000-row sample BEFORE the train/test split",
+      "shown": "df_new['status'].value_counts(): every class 6140 -> 42980 rows"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(df_new['statement'], df_new['status'], test_size=0.2, random_state=42)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "AFTER oversampling with replacement",
+      "sizes_shown": "test support 8596 (1260/1220/1187/1252/1215/1210/1252 for classes 0..6)"
+    },
+    "validation_set": "none; the test split is passed as eval_set",
+    "tokenizer_encoder": {
+      "code": "bert_preprocess = hub.KerasLayer(\"https://tfhub.dev/tensorflow/bert_en_uncased_preprocess/3\")\nbert_encoder = hub.KerasLayer(\"https://tfhub.dev/tensorflow/bert_en_uncased_L-12_H-768_A-12/4\")\n... embedding_model = tf.keras.Model(inputs=[text_input], outputs=[outputs['pooled_output']])\ntrain_embeddings = embedding_model.predict(X_train)\ntest_embeddings = embedding_model.predict(X_test)",
+      "type": "frozen BERT-Base uncased (no fine-tuning; KerasLayer trainable defaults to False), 768-d pooled_output as features",
+      "max_len": "128 (default seq_length of bert_en_uncased_preprocess/3; not set in the notebook)",
+      "pytorch_equivalent": "transformers BertModel 'google-bert/bert-base-uncased', truncation=True, max_length=128, use pooler_output (tanh dense over [CLS]); predict batch size 32 (Keras default)"
+    },
+    "models": [
+      {
+        "name": "XGBClassifier on frozen BERT pooled embeddings",
+        "code": "xgb = XGBClassifier(alpha=0.5, lambda_=1.0,learning_rate=0.05, n_estimators=500)\nmodel = xgb.fit(train_embeddings, y_train, eval_set=[(test_embeddings, y_test)], early_stopping_rounds=10)",
+        "notes": "alpha=0.5 is reg_alpha; 'lambda_' is not an XGBoost parameter (passed through and ignored, so reg_lambda stays default 1); other params default (max_depth 6). Early stopping never triggered: 500 rounds logged, validation_0-mlogloss 1.89406 at round 0 -> 0.18439 at round 499."
+      }
+    ],
+    "early_stopping": "early_stopping_rounds=10 monitored on the TEST embeddings (eval_set=[(test_embeddings, y_test)]); did not trigger",
+    "class_weights": "none (oversampling instead)",
+    "metrics_reported": {
+      "source": "stdout log and rendered output of version 4",
+      "test_n": 8596,
+      "accuracy": 0.94,
+      "macro_f1": 0.94,
+      "weighted_f1": 0.94,
+      "per_class_f1_by_code": {
+        "0 Normal": 0.93,
+        "1 Depression": 0.85,
+        "2 Suicidal": 0.88,
+        "3 Anxiety": 0.98,
+        "4 Bipolar": 0.98,
+        "5 Stress": 0.98,
+        "6 Personality disorder": 1.0
+      },
+      "headline_in_title": "94% Accuracy"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "resampling before split (oversampling with replacement)",
+        "line": "minority_resample = resample(df,replace=True, n_samples=majority_size,random_state=22) ... X_train, X_test, ... = train_test_split(df_new['statement'], df_new['status'], test_size=0.2, random_state=42)",
+        "detail": "minority classes are copied up to 6140 rows each before the split, so most minority test rows are exact copies of training rows. This explains recall 0.99-1.00 for Anxiety/Bipolar/Stress/Personality disorder versus 0.82-0.92 for the three large classes."
+      },
+      {
+        "pattern": "test set used for early stopping",
+        "line": "model = xgb.fit(train_embeddings, y_train, eval_set=[(test_embeddings, y_test)], early_stopping_rounds=10)",
+        "detail": "test split monitored for early stopping; in this run it never fired (all 500 rounds), so its effect on the number is nil, but the protocol is leaky."
+      },
+      {
+        "pattern": "duplicates across split (original)",
+        "line": "df_sample = df.sample(n=20000,random_state=2024)",
+        "detail": "no dedup; original SAMH duplicates also cross the split."
+      },
+      {
+        "pattern": "vectorizer fitted on all data",
+        "line": "n/a",
+        "detail": "not applicable: frozen pretrained encoder, nothing fitted on the corpus."
+      }
+    ],
+    "p0_reimplementation_notes": "dropna -> map labels by frequency order -> sample 20000 rs=2024 -> resample each minority class with replacement to 6140 (rs=22 for every class) -> split 80/20 rs=42 -> frozen BERT-base-uncased pooled output (max_len 128) -> XGB(lr 0.05, 500 trees, reg_alpha 0.5) with eval_set=test. TF-Hub BERT cannot run in the torch stack; HF bert-base-uncased pooler_output is the same checkpoint family, so expect small numeric differences. Expected acc ~0.94.",
+    "p1_notes": "Split the 20000 (or full) deduplicated rows first; oversample train only (or use class weights); carve a validation split from train for XGB early stopping; test once.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; bert-base-uncased (HF) as stand-in for the TF-Hub BERT; P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB06",
+    "ref": "mehakiftikhar/sentiment-analysis-lstm-accuracy-96",
+    "url": "https://www.kaggle.com/code/mehakiftikhar/sentiment-analysis-lstm-accuracy-96",
+    "title": "Sentiment Analysis | LSTM | Accuracy 96%",
+    "author": "Mehak Iftikhar (mehakiftikhar)",
+    "exists_checked_2026_11_30": true,
+    "dataset": "gargmanas/sentimental-analysis-for-tweets (dataset version sourceId 2186313)",
+    "kaggle_record": {
+      "current_version_number": 1,
+      "total_versions": 1,
+      "current_version_date": "2024-03-07T17:54:38Z",
+      "votes": 259,
+      "forks": 186,
+      "medal": "SILVER",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "GPU in the interactive session (cuDNN/cuFFT registration messages dated 2024-03-06); the saved version is a quick save (server run 3.6 s), so all outputs come from the interactive session of 2024-03-06",
+      "kaggle_docker_image_version_id": 30664,
+      "python": "3.10.13 (notebook metadata)",
+      "library_versions": "not shown; model.summary() and progress bars have Keras 3 format",
+      "reimplementation_note": "torch re-implementation: nn.LSTM(input_size=1, hidden_size=128, batch_first=True) fed with float token ids of shape (N, 75, 1) -> Dropout(0.5) -> nn.LSTM(128,128) last hidden -> Dropout(0.5) -> Linear(128,64)+ReLU -> Linear(64,1)+sigmoid; Adam lr 1e-3 (Keras default), BCE, batch 32, 5 epochs. Keras LSTM defaults: tanh/sigmoid, glorot_uniform input kernel, orthogonal recurrent kernel, unit_forget_bias=True."
+    },
+    "input": {
+      "file": "sentiment_tweets3.csv",
+      "read_call": "df = pd.read_csv('/kaggle/input/sentimental-analysis-for-tweets/sentiment_tweets3.csv')",
+      "columns": "Index, 'message to examine', 'label (depression result)' renamed: df.rename(columns={'message to examine': 'Text', 'label (depression result)': 'Label'}, inplace=True)",
+      "shown_shape": "(10314, 3)"
+    },
+    "row_dropping_dedup": "none (no dropna, no dedup)",
+    "cleaning_steps_in_order": [
+      "1. df['Text'] = df['Text'].str.lower()",
+      "2. BeautifulSoup(text, 'html.parser').get_text()",
+      "3. re.sub(r'http\\S+|www\\S+', '', text)",
+      "4. text.translate(str.maketrans('', '', string.punctuation))",
+      "5. replace_chat_words: 'if word.lower() in chat_words' while all dictionary keys are upper-case, so this step changes nothing",
+      "6. drop nltk English stopwords (split on whitespace)",
+      "7. emoji.demojize(text)",
+      "8. WordNetLemmatizer(pos='v') into df['Text_lemmatized'] - NOT used afterwards (X = df['Text'])"
+    ],
+    "label_mapping": {
+      "code": "y = df['Label']",
+      "classes_kept": "binary 0/1 as given ('label (depression result)')",
+      "class_counts": "not shown"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "after row-wise cleaning; BEFORE tokenizer fitting, but the tokenizer is then fitted on train and test",
+      "sizes": "train 8251 (258 steps x 32), test 2063"
+    },
+    "validation_set": "none separate; test split passed as validation_data",
+    "tokenizer": {
+      "code": "tokenizer = Tokenizer(oov_token = 'nothing')\ntokenizer.fit_on_texts(X_train)\ntokenizer.fit_on_texts(X_test)",
+      "fitted_on": "train AND test",
+      "shown": "tokenizer.document_count 10314; maxlen = max(len(tokens) for tokens in X_train_sequences) -> 75; input_Size = np.max(X_train_padded) + 1 -> 18978; test-only words receive ids >= 18978 (X_test_padded rows start 18978, 18979, ...)",
+      "padding": "pad_sequences(..., maxlen=75, padding='post') (truncating default 'pre')"
+    },
+    "models": [
+      {
+        "name": "2-layer LSTM WITHOUT an Embedding layer (integer token ids fed as one scalar feature per step)",
+        "code": "model.add(LSTM(128, input_shape=(75,1), return_sequences=True))\nmodel.add(Dropout(0.5))\nmodel.add(LSTM(128))\nmodel.add(Dropout(0.5))\nmodel.add(Dense(64, activation='relu'))\nmodel.add(Dense(1, activation='sigmoid'))\nmodel.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])",
+        "params_shown": "Total params: 206,465",
+        "training": "history = model.fit(X_train_padded, y_train, epochs=5, batch_size=32, validation_data=(X_test_padded, y_test))",
+        "optimizer": "adam, default lr 0.001",
+        "epochs": 5,
+        "batch_size": 32,
+        "max_len": 75,
+        "embedding": "none"
+      }
+    ],
+    "early_stopping": "none (fixed 5 epochs)",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "rendered notebook (interactive-session outputs)",
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "accuracy": 0.789,
+          "loss": 0.5199,
+          "val_accuracy": 0.8017,
+          "val_loss": 0.5098
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.819,
+          "loss": 0.4513,
+          "val_accuracy": 0.8522,
+          "val_loss": 0.3684
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.8718,
+          "loss": 0.3264,
+          "val_accuracy": 0.9302,
+          "val_loss": 0.1803
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9502,
+          "loss": 0.1478,
+          "val_accuracy": 0.9607,
+          "val_loss": 0.1043
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9611,
+          "loss": 0.1193,
+          "val_accuracy": 0.9806,
+          "val_loss": 0.0713
+        }
+      ],
+      "final_test_as_validation_accuracy": 0.9806,
+      "headline_in_title": "Accuracy 96% (matches epoch-5 train accuracy 0.9611 or epoch-4 val_accuracy 0.9607; no model.evaluate call)",
+      "other_metrics": "not shown (no F1, no confusion matrix)"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "tokenizer (vectorizer) fitted on test data",
+        "line": "tokenizer.fit_on_texts(X_test)",
+        "detail": "vocabulary and word ids are built from test texts too; because there is no Embedding layer the raw id value is the input feature, so test-only words get large ids (>= 18978) that the model never saw in training."
+      },
+      {
+        "pattern": "test set used as validation data",
+        "line": "history = model.fit(X_train_padded, y_train, epochs=5, batch_size=32, validation_data=(X_test_padded, y_test))",
+        "detail": "the only reported numbers are per-epoch validation accuracies on the test split; no untouched test evaluation."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "train_test_split(X, y, test_size=0.2, random_state=42)",
+        "detail": "no dedup of tweets (retweets/duplicates not checked; count not shown)."
+      },
+      {
+        "pattern": "label/keyword artefact (dataset level)",
+        "line": "n/a",
+        "detail": "the dataset card (checked 2026-11-30) does not say how tweets were collected or labelled; the notebook shows no class counts. Whether positives share a search keyword cannot be judged from the card; this can be measured after download (e.g. share of label-1 tweets containing 'depress')."
+      }
+    ],
+    "p0_reimplementation_notes": "Reproduce the odd architecture exactly (no embedding; float(token_id) inputs, shape (N,75,1)). Keras Tokenizer behaviour: lower=True, filters '!\"#$%&()*+,-./:;<=>?@[\\\\]^_`{|}~\\t\\n', split on space, word_index ordered by descending count with ties in first-seen order; oov index 1 = 'nothing'. Use tf-keras-compatible re-implementation of Tokenizer in Python (a few lines) for torch. Expected final val acc ~0.98.",
+    "p1_notes": "Fit tokenizer on train only; carve validation from train; evaluate once on test. Consider adding an Embedding layer only as a separate sensitivity condition, not in P1 (P1 keeps the published architecture).",
+    "conditions_applicable": "P0, P1, P2; P3 not applicable (single-source dataset)",
+    "data_and_models_needed": "gargmanas/sentimental-analysis-for-tweets sentiment_tweets3.csv",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB07",
+    "ref": "infamouscoder/fine-tuning-roberta-base-depression",
+    "url": "https://www.kaggle.com/code/infamouscoder/fine-tuning-roberta-base-depression",
+    "title": "Fine-Tuning-ROBERTA-Base-Depression",
+    "author": "InFamousCoder (infamouscoder)",
+    "exists_checked_2026_11_30": true,
+    "dataset": "infamouscoder/depression-reddit-cleaned (dataset version sourceId 4053924)",
+    "kaggle_record": {
+      "current_version_number": 1,
+      "total_versions": 1,
+      "current_version_date": "2022-08-11T04:45:21Z",
+      "votes": 57,
+      "forks": 94,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "Kaggle GPU (type shown only as 'GPU')",
+      "kaggle_docker_image_version_id": 30214,
+      "python": "3.7 (site-packages path /opt/conda/lib/python3.7 in warnings; notebook metadata says 3.6.4)",
+      "torch": "1.11.0 (torch.__version__ output)",
+      "transformers": "not shown (2022 release; uses evaluation_strategy, datasets.load_metric, HF AdamW with FutureWarning)",
+      "run_time_seconds": 1152.6,
+      "train_runtime_shown": "train_runtime 1096.659 s, 2175 global steps"
+    },
+    "input": {
+      "file": "depression_dataset_reddit_cleaned.csv",
+      "read_call": "dataset = pd.read_csv('../input/depression-reddit-cleaned/depression_dataset_reddit_cleaned.csv')",
+      "columns": "clean_text, is_depression -> dataset.rename(columns = {'is_depression':'label'}, inplace = True)",
+      "shown_size": "7731 rows (5798 + 1933)"
+    },
+    "row_dropping_dedup": "none",
+    "cleaning_steps_in_order": [
+      "none in the notebook (the dataset is already 'cleaned' by its uploader)"
+    ],
+    "label_mapping": {
+      "code": "label = is_depression (0/1)",
+      "classes_kept": "binary",
+      "train_counts_shown": {
+        "0": 2909,
+        "1": 2889
+      },
+      "validation_counts_shown": {
+        "0": 991,
+        "1": 942
+      }
+    },
+    "split": {
+      "code": "train_roberta = dataset.sample(frac=0.75)\nvalidation_roberta = dataset.drop(train_roberta.index)",
+      "function": "pandas DataFrame.sample (random, NO random_state)",
+      "test_size": 0.25,
+      "random_state": "none (not reproducible)",
+      "stratify": "none",
+      "sizes_shown": "ROBERTA Train Size: (5798, 2); ROBERTA Validation Size: (1933, 2)"
+    },
+    "validation_set": "validation_roberta is the only held-out set; it is used both as eval_dataset during training and as the source of the reported accuracy (no separate test set)",
+    "tokenizer": {
+      "code": "tokenizer = AutoTokenizer.from_pretrained('roberta-base')\ndef tokenize_function(example):\n    return tokenizer(example[\"clean_text\"], padding=\"max_length\", truncation=True)",
+      "max_len": "512 (padding='max_length' with tokenizer.model_max_length)",
+      "fitted_on": "pretrained, nothing fitted on the corpus"
+    },
+    "models": [
+      {
+        "name": "roberta-base fine-tuned (AutoModelForSequenceClassification, num_labels=2)",
+        "code": "training_args = TrainingArguments(\"test-trainer\", evaluation_strategy=\"epoch\")\nmodel = AutoModelForSequenceClassification.from_pretrained('roberta-base', num_labels=2)\ntrainer = Trainer(model, training_args, train_dataset=tokenized_train_dataset, eval_dataset=tokenized_test_dataset, data_collator=data_collator, tokenizer=tokenizer, compute_metrics=compute_metrics)\ntrainer.train()",
+        "hyperparameters": "all TrainingArguments defaults of 2022: learning_rate 5e-5, per_device_train_batch_size 8, per_device_eval_batch_size 8, num_train_epochs 3, weight_decay 0.0, warmup_steps 0, lr_scheduler linear, AdamW (HF implementation, betas 0.9/0.999, eps 1e-8), seed 42, fp16 False, save_steps 500, load_best_model_at_end False",
+        "metric": "compute_metrics uses load_metric(\"glue\", \"mrpc\") -> accuracy and F1 (binary)"
+      }
+    ],
+    "early_stopping": "none; fixed 3 epochs; last checkpoint is the final model",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "rendered notebook (Trainer table)",
+      "n_eval": 1933,
+      "per_epoch": [
+        {
+          "epoch": 1,
+          "training_loss": 0.2186,
+          "validation_loss": 0.086172,
+          "accuracy": 0.958096,
+          "f1": 0.958053
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.1258,
+          "validation_loss": 0.089713,
+          "accuracy": 0.981376,
+          "f1": 0.980624
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.0674,
+          "validation_loss": 0.066574,
+          "accuracy": 0.983445,
+          "f1": 0.982906
+        }
+      ],
+      "final": {
+        "accuracy": 0.983445,
+        "f1": 0.982906
+      },
+      "markdown_claim": "we can see upto 98% Accuracy result on validation dataset"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "no separate test set (validation = test)",
+        "line": "eval_dataset=tokenized_test_dataset",
+        "detail": "the same 1933 rows are monitored each epoch and reported as the result; with a fixed 3-epoch schedule and no checkpoint selection the bias is small, but the claim 'upto 98%' takes the best epoch on this set."
+      },
+      {
+        "pattern": "unseeded split",
+        "line": "train_roberta = dataset.sample(frac=0.75)",
+        "detail": "no random_state; the exact partition cannot be reproduced. Re-run with several seeds and report the spread."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "train_roberta = dataset.sample(frac=0.75)",
+        "detail": "no dedup; the number of duplicate posts in depression_dataset_reddit_cleaned.csv is not shown in the notebook (measured in P2)."
+      },
+      {
+        "pattern": "vectorizer fitted on all data / resampling before split",
+        "line": "n/a",
+        "detail": "NOT present."
+      }
+    ],
+    "p0_reimplementation_notes": "Fits 8 GB: roberta-base, seq 512, batch 8 needs ~7-8 GB in fp32; use fp16/bf16 or gradient checkpointing if OOM (note it as a deviation). transformers 5.x: 'evaluation_strategy' was renamed 'eval_strategy'; datasets.load_metric removed (use evaluate.load('glue','mrpc') or sklearn accuracy/F1). Use several seeds for the unseeded split. Expected ~0.983 accuracy.",
+    "p1_notes": "Split train/validation/test (e.g. 70/15/15, seeded, stratified); validation for monitoring; test once.",
+    "conditions_applicable": "P0, P1, P2; P3 not applicable inside the dataset (single source). The dataset is itself one of the nine SAMH sources, so a cross-dataset check is possible as an optional extra",
+    "data_and_models_needed": "infamouscoder/depression-reddit-cleaned depression_dataset_reddit_cleaned.csv; roberta-base (HF)",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB08",
+    "ref": "supriyoain/suicide-prediction-96-accuracy",
+    "url": "https://www.kaggle.com/code/supriyoain/suicide-prediction-96-accuracy",
+    "title": "Suicide Prediction - (96% Accuracy)",
+    "author": "Supriyo Ain (supriyoain)",
+    "exists_checked_2026_11_30": true,
+    "dataset": "aunanya875/suicidal-tweet-detection-dataset (dataset version sourceId 6265125)",
+    "kaggle_record": {
+      "current_version_number": 4,
+      "total_versions": 4,
+      "current_version_date": "2024-04-26T10:07:15Z",
+      "votes": 33,
+      "forks": 75,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "none (CPU)",
+      "kaggle_docker_image_version_id": 30527,
+      "python": "3.10.12 (notebook metadata)",
+      "run_time_seconds": 57.5,
+      "library_versions": "not shown; xgboost/sklearn from the Kaggle image of 2023 (image 30527)"
+    },
+    "input": {
+      "file": "the single CSV of the dataset (path taken from os.walk: data_path = os.path.join(dirname, filename))",
+      "read_call": "dataset = pd.read_csv(data_path)",
+      "columns": "Tweet, Suicide -> dataset.rename(columns = {'Suicide': 'Label'})"
+    },
+    "row_dropping_dedup": {
+      "code": "dataset.dropna(inplace = True)",
+      "effect": "number of dropped rows not shown; 1785 rows remain (1428 + 357)",
+      "dedup": "none"
+    },
+    "label_mapping": {
+      "code": "dataset['Label'] = ['Normal' if label == 'Not Suicide post' else 'Suicidal' for label in dataset['Label']]\ndataset['Label'] = encoder.fit_transform(dataset['Label'])",
+      "resulting_codes": {
+        "Normal": 0,
+        "Suicidal": 1
+      },
+      "classes_kept": "binary; every label other than exactly 'Not Suicide post' becomes Suicidal"
+    },
+    "cleaning_steps_in_order": [
+      "1. re.sub('[^a-zA-Z]', ' ', text)   # applied first, so the later URL patterns can no longer match ('http', 'www', domain words survive as letters)",
+      "2. re.sub(r'\\d+', '', text)",
+      "3. re.sub(r'(.)\\1+', r'\\1', text)   # collapses ANY repeated character, also legitimate double letters (e.g. 'feel'->'fel', 'all'->'al')",
+      "4. re.sub(r'http[s]?://\\S+', '', text); re.sub(r'www\\.\\S+', '', text)   # no effect after step 1",
+      "5. preprocessor: word_tokenize(text.lower()); PorterStemmer().stem(word) for words not in nltk English stopwords; ' '.join"
+    ],
+    "vectorizer": {
+      "code": "vectorizer = CountVectorizer()\nX = vectorizer.fit_transform(dataset['Tweet']).toarray()",
+      "type": "CountVectorizer, default params (unigrams, lowercase, token_pattern r'(?u)\\b\\w\\w+\\b')",
+      "fitted_on": "ALL 1785 rows BEFORE the split",
+      "shown": "5149 features"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 0)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 0,
+      "stratify": "none",
+      "position": "AFTER CountVectorizer fit on the full dataset",
+      "sizes_shown": "X_train (1428, 5149); X_test (357, 5149)"
+    },
+    "validation_set": "none",
+    "resampling": "none",
+    "models": [
+      {
+        "name": "XGBClassifier with library defaults",
+        "code": "model = XGBClassifier()\nmodel.fit(X_train, y_train)",
+        "hyperparameters": "all defaults of the installed xgboost (n_estimators 100, max_depth 6, learning_rate 0.3 in xgboost 1.7/2.x)"
+      }
+    ],
+    "early_stopping": "none",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "stdout log of version 4",
+      "train_accuracy": "97.48 %",
+      "test_accuracy": "96.36 %",
+      "test_n": 357,
+      "test_support": {
+        "0 Normal": 219,
+        "1 Suicidal": 138
+      },
+      "test_macro_f1": 0.96,
+      "test_f1_per_class": {
+        "0": 0.97,
+        "1": 0.95
+      },
+      "train_macro_f1": 0.97,
+      "roc_auc": "computed from hard predictions (roc_curve(y_test, y_pred_test)); value shown only inside a plot legend, not in text"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "vectorizer fitted on all data",
+        "line": "X = vectorizer.fit_transform(dataset['Tweet']).toarray()",
+        "detail": "vocabulary includes test-only words. For a count vectorizer with a tree model the numeric effect is usually small (test-only columns are all-zero in train, so trees never split on them), but the protocol is leaky and must be corrected in P1."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "train_test_split(X, y, test_size = 0.2, random_state = 0)",
+        "detail": "no dedup; number of duplicate tweets not shown in the notebook (to be measured in P2)."
+      },
+      {
+        "pattern": "test used for model selection",
+        "line": "n/a",
+        "detail": "NOT present: one model with defaults."
+      },
+      {
+        "pattern": "small test set",
+        "line": "test_size = 0.2",
+        "detail": "357 tweets; 95 % CI of accuracy about +/-2 points."
+      }
+    ],
+    "p0_reimplementation_notes": "dropna -> rename -> binary labels -> cleaner (exact order above) -> tokenize/stopwords/PorterStemmer -> CountVectorizer fit on all -> split 80/20 rs=0 -> XGBClassifier() -> train/test accuracy. Expected test acc 96.36 % (357 rows; xgboost version changes can shift a few predictions).",
+    "p1_notes": "Split first; fit CountVectorizer on train only; validation split for any tuning; test once.",
+    "conditions_applicable": "P0, P1, P2; P3 not applicable inside the dataset (single source). The dataset is itself one of the nine SAMH sources",
+    "data_and_models_needed": "aunanya875/suicidal-tweet-detection-dataset Suicide_Ideation_Dataset(Twitter-based).csv",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB09",
+    "ref": "mesutssmn/sentiment-analysis-for-mental-health",
+    "url": "https://www.kaggle.com/code/mesutssmn/sentiment-analysis-for-mental-health",
+    "title": "Sentiment Analysis for Mental Health",
+    "author": "Mesut S. Sisman (mesutssmn)",
+    "exists_checked_2026_11_30": true,
+    "selection_reason": "added: rank 6 by votes on the SAMH Code tab (30 Nov 2026); trains models and reports a test metric",
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083",
+    "kaggle_record": {
+      "current_version_number": 2,
+      "total_versions": 2,
+      "current_version_date": "2026-02-13T13:21:39Z",
+      "votes": 116,
+      "forks": 148,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "NVIDIA Tesla T4 (Kaggle; not needed by the code)",
+      "kaggle_docker_image_version_id": 30747,
+      "python": "3.10.13 (notebook metadata)",
+      "run_time_seconds": 1026.7,
+      "library_versions": "not shown; uses xgboost, lightgbm, catboost (imported, unused), spacy en_core_web_sm, emoji, nltk"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df=pd.read_csv('/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv')",
+      "columns_used": [
+        "statement",
+        "status"
+      ],
+      "shown": "RangeIndex: 53043 entries -> after dropna 52681 entries"
+    },
+    "row_dropping_dedup": {
+      "code": "df.dropna(inplace=True, ignore_index = True); df.drop([\"Unnamed: 0\"], axis = 1, inplace = True)",
+      "dedup": "none"
+    },
+    "label_mapping": {
+      "code": "df[\"status\"] = df[\"status\"].map({'Anxiety':0, 'Normal':1, 'Depression':2, 'Suicidal':3, 'Stress':4, \"Bipolar\": 5, \"Personality disorder\": 6})",
+      "classes_kept": "all 7"
+    },
+    "cleaning_steps_in_order": [
+      "1. text.str.lower()",
+      "2. str.replace(r'[^\\w\\s]', '', regex=True)   # punctuation removed BEFORE the URL pattern, so URLs survive as glued tokens",
+      "3. str.replace(\"\\n\", '', regex=True)",
+      "4. str.replace('\\d', '', regex=True)",
+      "5. str.replace(r'\\[.*?\\]', '', regex=True)",
+      "6. str.replace(r'https?://\\S+|www\\.\\S+', '', regex=True)",
+      "7. str.replace(r'<.*?>+', '', regex=True)",
+      "8. str.replace(r'\\w*\\d\\w*', '', regex=True)",
+      "9. str.replace(r'\\s+', ' ', regex=True).str.strip()",
+      "10. emoji.replace_emoji(x, replace='')",
+      "11. drop nltk English stopwords",
+      "12. delete = pd.Series(' '.join(df['statement']).split()).value_counts()[-1000:]; remove these 1000 rarest words (computed on the FULL corpus before the split)",
+      "13. spaCy en_core_web_sm lemmatisation: \" \".join([token.lemma_ for token in nlp(sentence)])"
+    ],
+    "split": {
+      "code": "y = df['status']\nX = df.drop('status', axis=1)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.25,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "after full-corpus rare-word filtering; before vectorizer fitting",
+      "sizes_shown": "test support 13171"
+    },
+    "validation_set": "none; hyperparameters are hard-coded ('best_hyperparameters'); the GridSearchCV helper pipe_boosting() is commented out and its grid (learning_rate 0.02-0.07, n_estimators 300, ngram (1,3)) does not contain the values used (0.09, 400, (1,2)), so their origin is not shown",
+    "vectorizers": [
+      {
+        "config": "A",
+        "code": "CountVectorizer(max_df=1.0, max_features=10000, ngram_range=(1, 2)).fit_transform(X_train['statement'])",
+        "fitted_on": "train only"
+      },
+      {
+        "config": "B/C",
+        "code": "TfidfVectorizer(max_df=1.0, max_features=2000, ngram_range=(1, 3)).fit_transform(X_train['statement'])",
+        "fitted_on": "train only"
+      }
+    ],
+    "resampling": "none",
+    "models": [
+      {
+        "config": "A",
+        "call": "count_vec_boost(XGBClassifier, \"statement\", **{'learning_rate': 0.09, 'n_estimators': 400, 'max_df': 1.0, 'max_features': 10000, 'ngram_range': (1, 2)}, verbose = False)",
+        "classifier": "XGBClassifier(n_estimators=400, max_depth=3 (function default), learning_rate=0.09)"
+      },
+      {
+        "config": "B",
+        "call": "tfidf_vec_boost(XGBClassifier, \"statement\", 1.0, 2000, (1, 3), 200, 5, 0.07, verbose = False)",
+        "classifier": "XGBClassifier(n_estimators=200, max_depth=5, learning_rate=0.07, verbose=False)"
+      },
+      {
+        "config": "C",
+        "call": "tfidf_vec_boost(LGBMClassifier, \"statement\", **{'learning_rate': 0.06, 'n_estimators': 200, 'max_df': 1.0, 'max_features': 2000, 'ngram_range': (1, 3)}, verbose = -1)",
+        "classifier": "LGBMClassifier(n_estimators=200, max_depth=3 (function default), learning_rate=0.06, verbose=-1)"
+      }
+    ],
+    "unevaluated_cells": "cells 45-46 and 55 refit XGBClassifier(**best_hyperparameters) (vectorizer kwargs passed to XGB and ignored) only for a single-text demo; no metric",
+    "early_stopping": "none",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "stdout log of version 2",
+      "test_n": 13171,
+      "test_support": {
+        "0 Anxiety": 941,
+        "1 Normal": 4130,
+        "2 Depression": 3792,
+        "3 Suicidal": 2705,
+        "4 Stress": 654,
+        "5 Bipolar": 669,
+        "6 Personality disorder": 280
+      },
+      "A_count_xgb": {
+        "accuracy": 0.75,
+        "macro_f1": 0.71,
+        "weighted_f1": 0.75
+      },
+      "B_tfidf_xgb": {
+        "accuracy": 0.75,
+        "macro_f1": 0.71,
+        "weighted_f1": 0.75
+      },
+      "C_tfidf_lgbm": {
+        "accuracy": 0.75,
+        "macro_f1": 0.7,
+        "weighted_f1": 0.74
+      }
+    },
+    "leakage_flags": [
+      {
+        "pattern": "corpus statistic computed before split",
+        "line": "delete = pd.Series(' '.join(df['statement']).split()).value_counts()[-1000:]",
+        "detail": "the list of 1000 rarest words is taken from train+test; small effect, but it is a pre-split fit on the full corpus."
+      },
+      {
+        "pattern": "test used for model comparison",
+        "line": "count_vec_boost(...); tfidf_vec_boost(XGBClassifier, ...); tfidf_vec_boost(LGBMClassifier, ...)",
+        "detail": "three configurations compared on the same test split; no validation split."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "train_test_split(X, y, test_size=0.25, random_state=42)",
+        "detail": "no dedup."
+      },
+      {
+        "pattern": "vectorizer fitted on all data / resampling before split",
+        "line": "n/a",
+        "detail": "NOT present."
+      }
+    ],
+    "p0_reimplementation_notes": "Order matters: clean_text (13 steps above) -> full-corpus rare-word removal -> spaCy lemmas -> split 75/25 rs=42 -> configs A, B, C. Note pandas value_counts tie order for the 1000 rarest words (many words have count 1): the exact set depends on pandas' stable sort; use pandas >= 2.x and document. Expected accuracy 0.75 for all three.",
+    "p1_notes": "Compute the rare-word list on train only; select the configuration on a validation split; test once.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; spaCy en_core_web_sm; P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB10",
+    "ref": "idowuadamo/nlp-predictive-modelling-for-mental-health",
+    "url": "https://www.kaggle.com/code/idowuadamo/nlp-predictive-modelling-for-mental-health",
+    "title": "NLP : Predictive Modelling for Mental Health",
+    "author": "Idowu Adamo (idowuadamo)",
+    "exists_checked_2026_11_30": true,
+    "selection_reason": "added: rank 7 by votes on the SAMH Code tab (30 Nov 2026); trains models and reports a test metric",
+    "dataset": "SAMH (sourceId 8870083); also attaches danielwillgeorge/glove6b100dtxt (sourceId 1246668) but never reads it",
+    "kaggle_record": {
+      "current_version_number": 1,
+      "total_versions": 1,
+      "current_version_date": "2024-10-16T04:02:34Z (kernel metadata updated 2026-06-24, no new version)",
+      "votes": 71,
+      "forks": 81,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "NVIDIA Tesla T4 (Kaggle)",
+      "kaggle_docker_image_version_id": 30762,
+      "python": "3.10.14 (notebook metadata)",
+      "run_time_seconds": 718.6,
+      "library_versions": "not shown; XGBClassifier(tree_method='gpu_hist') and fit(early_stopping_rounds=...) imply xgboost 1.x/2.0 API (in xgboost>=2.1 use device='cuda' and pass early_stopping_rounds to the constructor)"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df = pd.read_csv('/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv', index_col=0)",
+      "columns_used": [
+        "statement",
+        "status"
+      ]
+    },
+    "row_dropping_dedup": {
+      "code": "df1 = df.copy(); df1.dropna(inplace = True)",
+      "effect_shown": "Index: 52681 entries",
+      "dedup": "none"
+    },
+    "cleaning_steps_in_order": [
+      "1. clean_text: str(text).lower(); re.sub(r'\\[.*?\\]', '', text); re.sub(r'https?://\\S+|www\\.\\S+|\\[.*?\\]\\(.*?\\)', '', text); re.sub(r'<.*?>+', '', text); re.sub(r'@\\w+', '', text); re.sub(f'[{re.escape(string.punctuation)}]', '', text); re.sub(r'\\n', ' ', text); re.sub(r'\\w*\\d\\w*', '', text); re.sub(r'\\s+', ' ', text); strip()",
+      "2. remove_stopwords: nltk English stopwords + ['u', 'im', 'c'] (split on ' ')",
+      "3. stemm_text: nltk.SnowballStemmer(\"english\") on each word",
+      "4. df2['statement_clean'] = df2['statement_clean'].apply(preprocess_data) - the full clean/stopword/stem chain is applied a SECOND time to the already processed column (double stemming); reproduce exactly"
+    ],
+    "label_mapping": {
+      "code": "l_encoder = LabelEncoder(); l_encoder.fit(df2['status']); df2['status_encoded'] = l_encoder.transform(df2['status'])",
+      "classes_kept": "all 7 (alphabetical codes)"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=42)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.1,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "BEFORE vectorizer fitting and BEFORE oversampling",
+      "sizes_shown": "47412 train / 5269 test"
+    },
+    "validation_set": "none; test split passed as XGBoost eval_set",
+    "vectorizer": {
+      "code": "c_vectorizer = CountVectorizer(stop_words='english', ngram_range=(1,2), max_df=0.7, max_features=50_000)\nc_vectorizer.fit(X_train)",
+      "fitted_on": "train only",
+      "unused": "keras Tokenizer().fit_on_texts(texts) on ALL rows only to print vocab_length; TF-IDF code commented out; GloVe never loaded"
+    },
+    "resampling": {
+      "code": "r_oversampler = RandomOverSampler(random_state= 42)\nX_train_resampled, y_train_resampled = r_oversampler.fit_resample(X_train_dtm, y_train)",
+      "applied_to": "training document-term matrix only",
+      "shown": "(102816, 50000) (102816,)"
+    },
+    "models": [
+      {
+        "name": "LogisticRegression",
+        "code": "lr_clf = LogisticRegression(random_state= 42)\nlr_clf.fit(X_train_resampled, y_train_resampled)",
+        "hyperparameters": "defaults (lbfgs, C=1.0, max_iter=100)"
+      },
+      {
+        "name": "XGBClassifier",
+        "code": "xgb_clf = XGBClassifier(n_estimators= 1_000, learning_rate=0.05, tree_method='gpu_hist')\nxgb_clf.fit(X_train_resampled, y_train_resampled, early_stopping_rounds=5, eval_set=[(X_test_dtm, y_test)], verbose=False)",
+        "best_iteration": "not shown"
+      }
+    ],
+    "early_stopping": "XGB: early_stopping_rounds=5 on eval_set=[(X_test_dtm, y_test)] (TEST split); LR: none",
+    "class_weights": "none (RandomOverSampler)",
+    "metrics_reported": {
+      "source": "stdout log of version 1",
+      "test_n": 5269,
+      "LogisticRegression": {
+        "accuracy": 0.76,
+        "macro_f1": 0.75,
+        "weighted_f1": 0.76
+      },
+      "XGBClassifier": {
+        "accuracy": 0.78,
+        "macro_f1": 0.76,
+        "weighted_f1": 0.77,
+        "per_class_f1": {
+          "Anxiety": 0.82,
+          "Bipolar": 0.84,
+          "Depression": 0.71,
+          "Normal": 0.9,
+          "Personality disorder": 0.71,
+          "Stress": 0.62,
+          "Suicidal": 0.69
+        }
+      }
+    },
+    "leakage_flags": [
+      {
+        "pattern": "test set used for early stopping",
+        "line": "xgb_clf.fit(X_train_resampled, y_train_resampled, early_stopping_rounds=5, eval_set=[(X_test_dtm, y_test)], verbose=False)",
+        "detail": "number of boosting rounds chosen on the test split, and the model kept at best_iteration is evaluated on the same split."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "train_test_split(X, y, test_size=0.1, random_state=42)",
+        "detail": "no dedup."
+      },
+      {
+        "pattern": "tokenizer fit on all data",
+        "line": "word_tokenizer.fit_on_texts(texts)",
+        "detail": "fitted on all rows but used only to print a vocabulary size; no effect on the models."
+      },
+      {
+        "pattern": "resampling before split / vectorizer on all data",
+        "line": "n/a",
+        "detail": "NOT present (ROS and CountVectorizer on train only)."
+      }
+    ],
+    "p0_reimplementation_notes": "Reproduce double preprocessing. Expected LR acc 0.76, XGB acc 0.78 with early stopping on test.",
+    "p1_notes": "Hold out a validation split from train (before oversampling) for XGB early stopping; test once.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv (the attached GloVe file is never read and is not needed); P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB11",
+    "ref": "anuragraj03/mental-health-sentiment-analysis",
+    "url": "https://www.kaggle.com/code/anuragraj03/mental-health-sentiment-analysis",
+    "title": "Mental Health Sentiment Analysis",
+    "author": "Anurag_Raj_03 (anuragraj03)",
+    "exists_checked_2026_11_30": true,
+    "selection_reason": "added: rank 10 by votes on the SAMH Code tab (30 Nov 2026); ranks 5, 8 and 9 were skipped (5 and 9 are zero-shot/generative LLM prompting without a trained classifier, 8 is a multi-dataset EDA without a model)",
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), attached sourceId 8870083; the notebook reads a local copy",
+    "kaggle_record": {
+      "current_version_number": 1,
+      "total_versions": 1,
+      "current_version_date": "2024-07-24T22:01:34Z",
+      "votes": 49,
+      "forks": 58,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "none; executed on the author's Windows PC (local paths in the warnings), uploaded with outputs (Kaggle run 4.5 s = quick save)",
+      "python": "3.11.4 (notebook metadata)",
+      "library_versions": "scikit-learn version not printed; AdaBoost FutureWarning 'SAMME.R ... will be removed in 1.6' implies scikit-learn 1.4.x or 1.5.x",
+      "execution_order_note": "execution counts start at Out[108] and are not consecutive, so cells were re-run interactively"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df=pd.read_csv(\"Combined Data.csv\"); df.drop('Unnamed: 0',axis=1,inplace=True)",
+      "columns_used": [
+        "statement",
+        "status"
+      ],
+      "shown_raw_counts": {
+        "Normal": 16351,
+        "Depression": 15404,
+        "Suicidal": 10653,
+        "Anxiety": 3888,
+        "Bipolar": 2877,
+        "Stress": 2669,
+        "Personality disorder": 1201
+      },
+      "shown_shape": "(53043, 2); statement NaN 362"
+    },
+    "row_dropping_dedup": {
+      "code": "df.dropna(inplace=True)",
+      "effect_shown": "(52681, 2)",
+      "dedup": "none; after resampling df.duplicated().sum() is printed as 70887 and ignored"
+    },
+    "label_mapping": {
+      "code": "y=df['status'] (string labels)",
+      "classes_kept": "all 7"
+    },
+    "resampling": {
+      "code": "def resmpl(df):\n    max_count = df['status'].value_counts().max()\n    df_resampled = pd.DataFrame()\n    for status in df['status'].unique():\n        df_class = df[df['status'] == status]\n        if len(df_class) < max_count:\n            df_class_resampled = resample(df_class, replace=True, n_samples=max_count, random_state=42)\n            df_resampled = pd.concat([df_resampled, df_class_resampled])\n        else:\n            df_resampled = pd.concat([df_resampled, df_class])\n    return df_resampled\ndf = resmpl(df)",
+      "method": "sklearn.utils.resample with replacement; every class up to max_count = 16343 (Normal after dropna)",
+      "applied_to": "the WHOLE dataset BEFORE the split",
+      "shown": "each class 16343; df.shape (114401, 2); df.duplicated().sum() 70887"
+    },
+    "cleaning_steps_in_order": [
+      "applied AFTER resampling, row-wise:",
+      "1. text=r.sub('[^a-zA-Z0-9\\s]','',x.lower())",
+      "2. for i in text.split(): pt.stem(i.lower())  (PorterStemmer); ' '.join; no stop-word removal"
+    ],
+    "split": {
+      "code": "x_train,x_test,y_train,y_test=train_test_split(x,y,random_state=42,test_size=0.2)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "AFTER oversampling with replacement of the whole dataset; BEFORE TF-IDF fitting",
+      "sizes": "91520 train / 22881 test (from 114401; shapes printed but not captured in text here)"
+    },
+    "validation_set": "none",
+    "vectorizer": {
+      "code": "vec=TfidfVectorizer()\nx_train_tfidf=vec.fit_transform(x_train)\nx_test_tfidf=vec.transform(x_test)",
+      "params": "all defaults (unigrams, no max_features)",
+      "fitted_on": "train split (which already shares duplicated rows with test)"
+    },
+    "models": [
+      {
+        "name": "RandomForestClassifier",
+        "code": "rf=RandomForestClassifier(); rf.fit(x_train_tfidf,y_train)",
+        "hyperparameters": "defaults, no random_state"
+      },
+      {
+        "name": "AdaBoostClassifier",
+        "code": "adb=AdaBoostClassifier(); adb.fit(x_train_tfidf,y_train)",
+        "hyperparameters": "defaults (SAMME.R in sklearn 1.4/1.5), no random_state"
+      },
+      {
+        "name": "ExtraTreesClassifier",
+        "code": "ext=ExtraTreesClassifier(); ext.fit(x_train_tfidf,y_train)",
+        "hyperparameters": "defaults, no random_state"
+      },
+      {
+        "name": "LogisticRegression",
+        "code": "lr=LogisticRegression(); lr.fit(x_train_tfidf,y_train)",
+        "hyperparameters": "defaults; ConvergenceWarning (lbfgs max_iter=100)"
+      }
+    ],
+    "early_stopping": "none",
+    "class_weights": "none",
+    "metrics_reported": {
+      "source": "rendered notebook (outputs from the author's local run)",
+      "RandomForest": {
+        "test_accuracy": 0.9538481709715484,
+        "train_accuracy": 0.9997705419580419,
+        "test_weighted_precision": 0.9535989640791941
+      },
+      "AdaBoost": {
+        "test_accuracy": 0.6598050784493684,
+        "train_accuracy": 0.6638658216783216,
+        "test_weighted_precision": 0.6665924232283339
+      },
+      "ExtraTrees": {
+        "test_accuracy": 0.952580743848608,
+        "train_accuracy": 0.9997705419580419,
+        "test_weighted_precision": 0.9526895518600184
+      },
+      "LogisticRegression": {
+        "test_accuracy": 0.8749617586643941,
+        "train_accuracy": 0.9048841783216783,
+        "test_weighted_precision": 0.8725104565039661
+      },
+      "saved_model": "RandomForest (j.dump(rf,'model.pkl')) presented as the final model",
+      "other_metrics": "no F1, no per-class report"
+    },
+    "leakage_flags": [
+      {
+        "pattern": "resampling before split (oversampling with replacement)",
+        "line": "df = resmpl(df)  ...  x_train,x_test,y_train,y_test=train_test_split(x,y,random_state=42,test_size=0.2)",
+        "detail": "114401 rows of which 70887 are duplicates (printed by the notebook) are split at random, so most minority-class test rows have exact copies in train. RF/ExtraTrees memorise them (train acc 0.9998, test 0.95)."
+      },
+      {
+        "pattern": "duplicates across split (original)",
+        "line": "same",
+        "detail": "original SAMH duplicates are also not removed."
+      },
+      {
+        "pattern": "test set used for model selection",
+        "line": "j.dump(rf,'model.pkl')",
+        "detail": "RF chosen after comparing four models on the test split."
+      },
+      {
+        "pattern": "vectorizer fitted on all data",
+        "line": "n/a",
+        "detail": "NOT present (fit on x_train), but x_train already contains copies of test rows."
+      }
+    ],
+    "p0_reimplementation_notes": "dropna -> resmpl (rs=42 for every class; pandas concat order follows df['status'].unique() order: Anxiety, Normal, Depression, Suicidal, Stress, Bipolar, Personality disorder) -> PorterStemmer preprocessing -> split 80/20 rs=42 -> TF-IDF default -> 4 models with defaults (set random_state=0..4 and report spread, since none was fixed). sklearn>=1.6 dropped SAMME.R: use algorithm='SAMME' and note the deviation. Expected RF ~0.954.",
+    "p1_notes": "Split the deduplicated 52681 rows first; oversample train only (or class_weight='balanced'); compare models on a validation split; test once.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  },
+  {
+    "id": "NB12",
+    "ref": "shivams811/mental-health-state-classification-with-bert",
+    "url": "https://www.kaggle.com/code/shivams811/mental-health-state-classification-with-bert",
+    "title": "Mental Health State Classification with BERT",
+    "author": "shivams811",
+    "exists_checked_2026_11_30": true,
+    "selection_reason": "added: rank 12 by votes on the SAMH Code tab (30 Nov 2026; rank 11 is yashuchauhan, already in the set); PyTorch BERT fine-tuning that fits an 8 GB GPU",
+    "dataset": "SAMH (suchintikasarkar/sentiment-analysis-for-mental-health), dataset version sourceId 8870083",
+    "kaggle_record": {
+      "current_version_number": 4,
+      "total_versions": 4,
+      "current_version_date": "2025-11-18T09:03:59Z",
+      "votes": 41,
+      "forks": 57,
+      "medal": "BRONZE",
+      "licence": "Apache 2.0 (page footer)"
+    },
+    "runtime_environment": {
+      "accelerator": "NVIDIA Tesla T4 (Kaggle)",
+      "kaggle_docker_image_version_id": 31090,
+      "python": "3.11.13 (notebook metadata)",
+      "run_time_seconds": 1310.0,
+      "library_versions": "pip install scikit-learn==1.3.2 imbalanced-learn==0.11.0 (pinned in notebook); numpy 1.26.4 (pip log); transformers/torch versions not shown (2025 Kaggle image; uses eval_strategy)"
+    },
+    "input": {
+      "file": "Combined Data.csv",
+      "read_call": "df = pd.read_csv('/kaggle/input/sentiment-analysis-for-mental-health/Combined Data.csv')",
+      "columns_used": [
+        "statement",
+        "status"
+      ],
+      "shown": "df.shape (53043, 3); statement NaN 362"
+    },
+    "row_dropping_dedup": {
+      "code": "df.dropna(inplace=True); df.drop(columns=['Unnamed: 0'], inplace=True)",
+      "subsampling": "df = df.sample(n=6000, random_state=42).reset_index(drop=True)",
+      "dedup": "none"
+    },
+    "cleaning_steps_in_order": [
+      "1. text.lower()",
+      "2. re.sub(r\"[^a-zA-Z\\s]\", '', text)",
+      "3. stop-word list is built (wordss) but the function returns \" \".join(words), so stop words are NOT removed (bug; reproduce as is)"
+    ],
+    "label_mapping": {
+      "code": "le = LabelEncoder(); df['label'] = le.fit_transform(df['status'])",
+      "resulting_codes": {
+        "Anxiety": 0,
+        "Bipolar": 1,
+        "Depression": 2,
+        "Normal": 3,
+        "Personality disorder": 4,
+        "Stress": 5,
+        "Suicidal": 6
+      },
+      "classes_kept": "all 7"
+    },
+    "split": {
+      "code": "X_train, X_test, y_train, y_test = train_test_split(df[['statement']], df['label'], test_size=0.2, random_state=42)",
+      "function": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": "none",
+      "position": "BEFORE oversampling (correct)",
+      "sizes_shown": "train 4800 (class counts 3:1515, 2:1361, 6:985, 0:346, 5:249, 1:237, 4:107); test 1200"
+    },
+    "resampling": {
+      "code": "ros = RandomOverSampler(sampling_strategy='auto', random_state=42)\nX_train, y_train = ros.fit_resample(X_train, y_train)",
+      "applied_to": "training split only",
+      "shown": "every class 1515 -> 10605 training rows"
+    },
+    "validation_set": "none; the test split is passed as eval_dataset and used to pick the best checkpoint",
+    "tokenizer": {
+      "code": "tokenizer =  BertTokenizer.from_pretrained('bert-base-uncased')\nX_train_tokenize = tokenizer(list(X_train), padding=True, truncation=True, max_length=200)\nX_test_tokenize = tokenizer(list(X_test), padding=True, truncation=True, max_length=200)",
+      "max_len": 200,
+      "fitted_on": "pretrained"
+    },
+    "models": [
+      {
+        "name": "BertForSequenceClassification('bert-base-uncased', num_labels=7)",
+        "training_arguments": "output_dir=\"./results\", eval_strategy=\"epoch\", save_strategy=\"epoch\", learning_rate=2e-5, per_device_train_batch_size=16, per_device_eval_batch_size=16, num_train_epochs=5, weight_decay=0.01, logging_steps=10, lr_scheduler_type=\"linear\", warmup_steps=500, load_best_model_at_end=True, metric_for_best_model=\"eval_loss\", save_total_limit=3, gradient_accumulation_steps=2",
+        "effective_batch": 32,
+        "trainer": "Trainer(model = model, args=training_args, train_dataset=train_dataset, eval_dataset=test_dataset)",
+        "optimizer": "Trainer default AdamW (torch), seed 42 (default)"
+      }
+    ],
+    "early_stopping": "no EarlyStoppingCallback, but load_best_model_at_end=True with metric_for_best_model=\"eval_loss\" computed on the TEST split",
+    "class_weights": "none (RandomOverSampler)",
+    "metrics_reported": {
+      "source": "stdout log and rendered notebook of version 4",
+      "epoch_table": [
+        {
+          "epoch": 1,
+          "training_loss": 1.5979,
+          "validation_loss": 1.473653
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.6903,
+          "validation_loss": 0.816679
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.2834,
+          "validation_loss": 0.695655
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.1311,
+          "validation_loss": 0.609927
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.1186,
+          "validation_loss": 0.666633
+        }
+      ],
+      "selected_checkpoint": "epoch 4 (lowest eval_loss on the test split)",
+      "test_n": 1200,
+      "accuracy": 0.79,
+      "macro_f1": 0.75,
+      "weighted_f1": 0.79,
+      "per_class_f1": {
+        "Anxiety": 0.81,
+        "Bipolar": 0.74,
+        "Depression": 0.76,
+        "Normal": 0.94,
+        "Personality disorder": 0.67,
+        "Stress": 0.67,
+        "Suicidal": 0.66
+      }
+    },
+    "leakage_flags": [
+      {
+        "pattern": "test set used for model (checkpoint) selection",
+        "line": "eval_dataset=test_dataset ... load_best_model_at_end=True, metric_for_best_model=\"eval_loss\"",
+        "detail": "the epoch-4 checkpoint is chosen because it has the lowest loss on the test split, then evaluated on the same split."
+      },
+      {
+        "pattern": "duplicates across split",
+        "line": "train_test_split(df[['statement']], df['label'], test_size=0.2, random_state=42)",
+        "detail": "no dedup in the 6000-row sample."
+      },
+      {
+        "pattern": "resampling before split",
+        "line": "n/a",
+        "detail": "NOT present (ROS on train only)."
+      }
+    ],
+    "p0_reimplementation_notes": "Fits 8 GB with batch 16 x seq 200 in fp32 (bert-base); if OOM use fp16 and note it. Expected acc 0.79, macro F1 0.75.",
+    "p1_notes": "Carve a validation split from the 4800 training rows before oversampling; use it for checkpoint selection; test once.",
+    "conditions_applicable": "P0, P1, P2, P3",
+    "data_and_models_needed": "SAMH Combined Data.csv; bert-base-uncased (HF); P3 also needs the SAMH source datasets",
+    "checked_on": "2026-11-30",
+    "sources_used_for_this_record": "Kaggle public API kernels/pull (source), kernels/output (stdout log of the current version), kernel page (licence, votes, version), rendered notebook HTML (displayed outputs not in stdout)"
+  }
+]

@@ -1,0 +1,241 @@
+{
+ "condition_text": "P2 dedup + split by recovered source dataset (sources wholly in train or test; test rows whose near-duplicate group touches a training source dropped); validation = group-aware 1/8 of training-source rows",
+ "config": {
+  "data": "the published 20,000-row sample (rs=2024); each sampled row keeps its role from the canonical split",
+  "pipeline": "frozen BERT pooled embeddings; minority classes resampled with replacement (rs=22) on the training part only; XGB with published hyper-parameters, early stopping (10) on validation"
+ },
+ "deviations": [
+  "TF-Hub BERT (TensorFlow) replaced by HF bert-base-uncased pooler_output (same original checkpoint, PyTorch, CPU, max_len 128)",
+  "xgboost 3: early_stopping_rounds in the constructor; 'lambda_' is passed through and ignored as in the original",
+  "reported values are rounded to two decimals in the notebook output"
+ ],
+ "seeds": [
+  null
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 11952,
+  "val": 1705,
+  "test": 6071,
+  "unused": 272,
+  "train_classes": {
+   "0": 605,
+   "1": 334,
+   "2": 3842,
+   "3": 3205,
+   "4": 334,
+   "5": 321,
+   "6": 3311
+  },
+  "val_classes": {
+   "0": 90,
+   "1": 51,
+   "2": 529,
+   "3": 459,
+   "4": 47,
+   "5": 39,
+   "6": 490
+  },
+  "test_classes": {
+   "0": 770,
+   "1": 649,
+   "2": 1448,
+   "3": 2404,
+   "5": 567,
+   "6": 233
+  }
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "XGB_on_BERT": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 6071,
+      "accuracy": 0.46977433701202437,
+      "macro_f1": 0.3356355267386435,
+      "weighted_f1": 0.47808616952058314,
+      "per_class_f1": {
+       "Anxiety": 0.3676923076923077,
+       "Bipolar": 0.3336529242569511,
+       "Depression": 0.4097142857142857,
+       "Normal": 0.7293649037397655,
+       "Stress": 0.04712041884816754,
+       "Suicidal": 0.1262683201803833
+      },
+      "support": {
+       "Anxiety": 770,
+       "Bipolar": 649,
+       "Depression": 1448,
+       "Normal": 2404,
+       "Stress": 567,
+       "Suicidal": 233
+      },
+      "confusion": [
+       [
+        239,
+        134,
+        286,
+        19,
+        48,
+        33
+       ],
+       [
+        73,
+        174,
+        294,
+        29,
+        33,
+        25
+       ],
+       [
+        113,
+        8,
+        717,
+        300,
+        46,
+        257
+       ],
+       [
+        79,
+        38,
+        355,
+        1648,
+        49,
+        193
+       ],
+       [
+        22,
+        33,
+        346,
+        16,
+        18,
+        90
+       ],
+       [
+        4,
+        7,
+        54,
+        103,
+        3,
+        56
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.46977433701202437,
+     "accuracy_ci95": [
+      0.45708697084500083,
+      0.48328117278866745
+     ],
+     "macro_f1": 0.3356355267386435,
+     "macro_f1_ci95": [
+      0.3238989777064276,
+      0.3484360684486789
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.46977433701202437,
+    "macro_f1": 0.3356355267386435,
+    "weighted_f1": 0.47808616952058314,
+    "per_class_f1": {
+     "Anxiety": 0.3676923076923077,
+     "Bipolar": 0.3336529242569511,
+     "Depression": 0.4097142857142857,
+     "Normal": 0.7293649037397655,
+     "Stress": 0.04712041884816754,
+     "Suicidal": 0.1262683201803833
+    },
+    "accuracy_ci95": [
+     0.45708697084500083,
+     0.48328117278866745
+    ],
+    "macro_f1_ci95": [
+     0.3238989777064276,
+     0.3484360684486789
+    ]
+   },
+   "val": {
+    "accuracy": 0.6375366568914956,
+    "macro_f1": 0.48447852538596387
+   },
+   "info": [
+    {
+     "best_iteration": 294,
+     "train_rows_after_oversampling": 26894
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB05_P3_XGB_on_BERT.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "XGB_on_BERT",
+ "headline": {
+  "model": "XGB_on_BERT",
+  "accuracy": 0.46977433701202437,
+  "accuracy_ci95": [
+   0.45708697084500083,
+   0.48328117278866745
+  ],
+  "macro_f1": 0.3356355267386435,
+  "macro_f1_ci95": [
+   0.3238989777064276,
+   0.3484360684486789
+  ],
+  "weighted_f1": 0.47808616952058314,
+  "per_class_f1": {
+   "Anxiety": 0.3676923076923077,
+   "Bipolar": 0.3336529242569511,
+   "Depression": 0.4097142857142857,
+   "Normal": 0.7293649037397655,
+   "Stress": 0.04712041884816754,
+   "Suicidal": 0.1262683201803833
+  }
+ },
+ "published": {
+  "metric": "accuracy",
+  "headline_model": "XGB_on_BERT",
+  "test_n": 8596,
+  "models": {
+   "XGB_on_BERT": {
+    "accuracy": 0.94,
+    "macro_f1": 0.94,
+    "weighted_f1": 0.94
+   }
+  },
+  "per_class_f1": {
+   "Normal": 0.93,
+   "Depression": 0.85,
+   "Suicidal": 0.88,
+   "Anxiety": 0.98,
+   "Bipolar": 0.98,
+   "Stress": 0.98,
+   "Personality disorder": 1.0
+  }
+ },
+ "runtime_seconds": 365.5,
+ "fit_info": [
+  null
+ ],
+ "notebook": "NB05",
+ "condition": "P3",
+ "finished": "2026-11-30 15:35:31",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "xgboost": "3.4.1"
+ }
+}

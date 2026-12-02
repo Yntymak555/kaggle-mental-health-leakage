@@ -1,0 +1,238 @@
+{
+ "condition_text": "P2 dedup + split by recovered source dataset (sources wholly in train or test; test rows whose near-duplicate group touches a training source dropped); validation = group-aware 1/8 of training-source rows",
+ "config": {
+  "vectorizer": "TfidfVectorizer(ngram_range=(1, 2), lowercase=True, min_df=2, sublinear_tf=True) on train",
+  "model": "LogisticRegression(class_weight='balanced', solver='lbfgs', max_iter=3000)",
+  "C_grid": [
+   0.25,
+   0.5,
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "selection": "validation macro-F1",
+  "text": "raw statement"
+ },
+ "deviations": [],
+ "seeds": [
+  null
+ ],
+ "selection": "single model",
+ "sizes": {
+  "train": 30751,
+  "val": 4393,
+  "test": 15896,
+  "unused": 1641,
+  "train_classes": {
+   "0": 1439,
+   "1": 708,
+   "2": 9909,
+   "3": 8464,
+   "4": 783,
+   "5": 708,
+   "6": 8740
+  },
+  "val_classes": {
+   "0": 206,
+   "1": 101,
+   "2": 1416,
+   "3": 1209,
+   "4": 112,
+   "5": 101,
+   "6": 1248
+  },
+  "test_classes": {
+   "0": 1966,
+   "1": 1692,
+   "2": 3759,
+   "3": 6344,
+   "5": 1482,
+   "6": 653
+  }
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "TFIDF12_LR_balanced": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 15896,
+      "accuracy": 0.5909033719174636,
+      "macro_f1": 0.4815028516405562,
+      "weighted_f1": 0.5951187564534557,
+      "per_class_f1": {
+       "Anxiety": 0.6191758127976806,
+       "Bipolar": 0.7128589263420724,
+       "Depression": 0.43425076452599387,
+       "Normal": 0.806318347509113,
+       "Stress": 0.09927710843373494,
+       "Suicidal": 0.21713615023474178
+      },
+      "support": {
+       "Anxiety": 1966,
+       "Bipolar": 1692,
+       "Depression": 3759,
+       "Normal": 6344,
+       "Stress": 1482,
+       "Suicidal": 653
+      },
+      "confusion": [
+       [
+        1495,
+        66,
+        138,
+        70,
+        122,
+        36
+       ],
+       [
+        108,
+        1142,
+        250,
+        63,
+        41,
+        43
+       ],
+       [
+        774,
+        135,
+        1491,
+        506,
+        130,
+        363
+       ],
+       [
+        149,
+        65,
+        611,
+        4977,
+        116,
+        254
+       ],
+       [
+        336,
+        98,
+        501,
+        129,
+        103,
+        170
+       ],
+       [
+        1,
+        6,
+        117,
+        256,
+        81,
+        185
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.5909033719174636,
+     "accuracy_ci95": [
+      0.583352730246603,
+      0.5982039506794161
+     ],
+     "macro_f1": 0.4815028516405562,
+     "macro_f1_ci95": [
+      0.4737898900586843,
+      0.48890376883492226
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.5909033719174636,
+    "macro_f1": 0.4815028516405562,
+    "weighted_f1": 0.5951187564534557,
+    "per_class_f1": {
+     "Anxiety": 0.6191758127976806,
+     "Bipolar": 0.7128589263420724,
+     "Depression": 0.43425076452599387,
+     "Normal": 0.806318347509113,
+     "Stress": 0.09927710843373494,
+     "Suicidal": 0.21713615023474178
+    },
+    "accuracy_ci95": [
+     0.583352730246603,
+     0.5982039506794161
+    ],
+    "macro_f1_ci95": [
+     0.4737898900586843,
+     0.48890376883492226
+    ]
+   },
+   "val": {
+    "accuracy": 0.778738902799909,
+    "macro_f1": 0.7501603295665958
+   },
+   "info": [
+    {
+     "C_selected": 8,
+     "val_macro_f1_by_C": {
+      "0.25": 0.7225680517652506,
+      "0.5": 0.7326873524967829,
+      "1": 0.7428790504170195,
+      "2": 0.7472553378259054,
+      "4": 0.7491233785586994,
+      "8": 0.7501603295665958,
+      "16": 0.7481613462795159,
+      "32": 0.7448286072756645
+     },
+     "features": 224974
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NEW_LR_P3_TFIDF12_LR_balanced.npz",
+   "selected_on_validation": true
+  }
+ },
+ "selected_model": "TFIDF12_LR_balanced",
+ "headline": {
+  "model": "TFIDF12_LR_balanced",
+  "accuracy": 0.5909033719174636,
+  "accuracy_ci95": [
+   0.583352730246603,
+   0.5982039506794161
+  ],
+  "macro_f1": 0.4815028516405562,
+  "macro_f1_ci95": [
+   0.4737898900586843,
+   0.48890376883492226
+  ],
+  "weighted_f1": 0.5951187564534557,
+  "per_class_f1": {
+   "Anxiety": 0.6191758127976806,
+   "Bipolar": 0.7128589263420724,
+   "Depression": 0.43425076452599387,
+   "Normal": 0.806318347509113,
+   "Stress": 0.09927710843373494,
+   "Suicidal": 0.21713615023474178
+  }
+ },
+ "published": null,
+ "runtime_seconds": 179.1,
+ "fit_info": [
+  null
+ ],
+ "notebook": "NEW_LR",
+ "condition": "P3",
+ "finished": "2026-11-30 15:34:15",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0"
+ }
+}

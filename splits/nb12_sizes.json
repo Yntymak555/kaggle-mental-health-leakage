@@ -1,0 +1,1 @@
+{"P0": {"train_after_ros": 10605, "test": 1200, "train_before_ros": 4800}, "P1": {"train_before_ros": 4254, "train_after_ros": 9436, "val": 577, "test": 1169}, "P2": {"train_before_ros": 4138, "train_after_ros": 9128, "val": 622, "test": 1213}, "P3": {"train_before_ros": 3685, "train_after_ros": 8015, "val": 497, "test": 1790}}

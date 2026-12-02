@@ -1,0 +1,1260 @@
+{
+ "candidates": {
+  "NB01_P0": {
+   "Bernoulli Naive Bayes": {
+    "accuracy": 0.6406,
+    "macro_f1": 0.5862,
+    "n_seeds": 1
+   },
+   "Decision Tree": {
+    "accuracy": 0.619,
+    "macro_f1": 0.5607,
+    "n_seeds": 1
+   },
+   "Logistic Regression": {
+    "accuracy": 0.7632,
+    "macro_f1": 0.7385,
+    "n_seeds": 1
+   },
+   "XGB": {
+    "accuracy": 0.8059,
+    "macro_f1": 0.789,
+    "n_seeds": 1
+   }
+  },
+  "NB01_P1": {
+   "Bernoulli Naive Bayes": {
+    "accuracy": 0.6392,
+    "macro_f1": 0.5798,
+    "n_seeds": 1
+   },
+   "Decision Tree": {
+    "accuracy": 0.626,
+    "macro_f1": 0.5695,
+    "n_seeds": 1
+   },
+   "Logistic Regression": {
+    "accuracy": 0.7549,
+    "macro_f1": 0.7291,
+    "n_seeds": 1
+   },
+   "XGB": {
+    "accuracy": 0.8043,
+    "macro_f1": 0.7864,
+    "n_seeds": 1
+   }
+  },
+  "NB01_P2": {
+   "Bernoulli Naive Bayes": {
+    "accuracy": 0.6436,
+    "macro_f1": 0.545,
+    "n_seeds": 1
+   },
+   "Decision Tree": {
+    "accuracy": 0.626,
+    "macro_f1": 0.5642,
+    "n_seeds": 1
+   },
+   "Logistic Regression": {
+    "accuracy": 0.753,
+    "macro_f1": 0.71,
+    "n_seeds": 1
+   },
+   "XGB": {
+    "accuracy": 0.8025,
+    "macro_f1": 0.7674,
+    "n_seeds": 1
+   }
+  },
+  "NB01_P3": {
+   "Bernoulli Naive Bayes": {
+    "accuracy": 0.4985,
+    "macro_f1": 0.3279,
+    "n_seeds": 1
+   },
+   "Decision Tree": {
+    "accuracy": 0.4658,
+    "macro_f1": 0.3683,
+    "n_seeds": 1
+   },
+   "Logistic Regression": {
+    "accuracy": 0.5886,
+    "macro_f1": 0.4878,
+    "n_seeds": 1
+   },
+   "XGB": {
+    "accuracy": 0.5818,
+    "macro_f1": 0.4686,
+    "n_seeds": 1
+   }
+  },
+  "NB03_P0": {
+   "BernoulliNB": {
+    "accuracy": 0.562,
+    "macro_f1": 0.3904,
+    "n_seeds": 1
+   }
+  },
+  "NB03_P1": {
+   "BernoulliNB": {
+    "accuracy": 0.5346,
+    "macro_f1": 0.3146,
+    "n_seeds": 1
+   }
+  },
+  "NB03_P2": {
+   "BernoulliNB": {
+    "accuracy": 0.5291,
+    "macro_f1": 0.2781,
+    "n_seeds": 1
+   }
+  },
+  "NB03_P3": {
+   "BernoulliNB": {
+    "accuracy": 0.4822,
+    "macro_f1": 0.2412,
+    "n_seeds": 1
+   }
+  },
+  "NB04_P0a": {
+   "LogisticRegression": {
+    "accuracy": 0.8666,
+    "macro_f1": 0.8679,
+    "n_seeds": 1
+   }
+  },
+  "NB04_P1": {
+   "LogisticRegression": {
+    "accuracy": 0.757,
+    "macro_f1": 0.7047,
+    "n_seeds": 1
+   }
+  },
+  "NB04_P2": {
+   "LogisticRegression": {
+    "accuracy": 0.7551,
+    "macro_f1": 0.6909,
+    "n_seeds": 1
+   }
+  },
+  "NB04_P3": {
+   "LogisticRegression": {
+    "accuracy": 0.5978,
+    "macro_f1": 0.459,
+    "n_seeds": 1
+   }
+  },
+  "NB05_P0": {
+   "XGB_on_BERT": {
+    "accuracy": 0.9461,
+    "macro_f1": 0.9451,
+    "n_seeds": 1
+   }
+  },
+  "NB05_P1": {
+   "XGB_on_BERT": {
+    "accuracy": 0.6485,
+    "macro_f1": 0.5322,
+    "n_seeds": 1
+   }
+  },
+  "NB05_P2": {
+   "XGB_on_BERT": {
+    "accuracy": 0.654,
+    "macro_f1": 0.5226,
+    "n_seeds": 1
+   }
+  },
+  "NB05_P3": {
+   "XGB_on_BERT": {
+    "accuracy": 0.4698,
+    "macro_f1": 0.3356,
+    "n_seeds": 1
+   }
+  },
+  "NB06_P0": {
+   "LSTM_no_embedding": {
+    "accuracy": 0.9703,
+    "macro_f1": 0.955,
+    "n_seeds": 3
+   }
+  },
+  "NB06_P1": {
+   "LSTM_no_embedding": {
+    "accuracy": 0.954,
+    "macro_f1": 0.9303,
+    "n_seeds": 3
+   }
+  },
+  "NB06_P2": {
+   "LSTM_no_embedding": {
+    "accuracy": 0.9367,
+    "macro_f1": 0.9023,
+    "n_seeds": 3
+   }
+  },
+  "NB07_P1": {
+   "RoBERTa_finetuned": {
+    "accuracy": 0.978,
+    "macro_f1": 0.978,
+    "n_seeds": 1
+   }
+  },
+  "NB07_P2": {
+   "RoBERTa_finetuned": {
+    "accuracy": 0.9712,
+    "macro_f1": 0.9712,
+    "n_seeds": 1
+   }
+  },
+  "NB08_P0": {
+   "XGBClassifier": {
+    "accuracy": 0.958,
+    "macro_f1": 0.9555,
+    "n_seeds": 1
+   },
+   "XGBClassifier_hist_default": {
+    "accuracy": 0.958,
+    "macro_f1": 0.9555,
+    "n_seeds": 1
+   }
+  },
+  "NB08_P1": {
+   "XGBClassifier": {
+    "accuracy": 0.9188,
+    "macro_f1": 0.9121,
+    "n_seeds": 1
+   }
+  },
+  "NB08_P2": {
+   "XGBClassifier": {
+    "accuracy": 0.9579,
+    "macro_f1": 0.9542,
+    "n_seeds": 1
+   }
+  },
+  "NB09_P0": {
+   "A_count_xgb": {
+    "accuracy": 0.75,
+    "macro_f1": 0.7082,
+    "n_seeds": 1
+   },
+   "B_tfidf_xgb": {
+    "accuracy": 0.7527,
+    "macro_f1": 0.7083,
+    "n_seeds": 1
+   },
+   "C_tfidf_lgbm": {
+    "accuracy": 0.7448,
+    "macro_f1": 0.7006,
+    "n_seeds": 1
+   }
+  },
+  "NB09_P1": {
+   "A_count_xgb": {
+    "accuracy": 0.7529,
+    "macro_f1": 0.7085,
+    "n_seeds": 1
+   },
+   "B_tfidf_xgb": {
+    "accuracy": 0.7458,
+    "macro_f1": 0.7006,
+    "n_seeds": 1
+   },
+   "C_tfidf_lgbm": {
+    "accuracy": 0.7383,
+    "macro_f1": 0.6885,
+    "n_seeds": 1
+   }
+  },
+  "NB09_P2": {
+   "A_count_xgb": {
+    "accuracy": 0.7486,
+    "macro_f1": 0.6885,
+    "n_seeds": 1
+   },
+   "B_tfidf_xgb": {
+    "accuracy": 0.7457,
+    "macro_f1": 0.6857,
+    "n_seeds": 1
+   },
+   "C_tfidf_lgbm": {
+    "accuracy": 0.74,
+    "macro_f1": 0.6782,
+    "n_seeds": 1
+   }
+  },
+  "NB09_P3": {
+   "A_count_xgb": {
+    "accuracy": 0.6271,
+    "macro_f1": 0.49,
+    "n_seeds": 1
+   },
+   "B_tfidf_xgb": {
+    "accuracy": 0.5985,
+    "macro_f1": 0.4657,
+    "n_seeds": 1
+   },
+   "C_tfidf_lgbm": {
+    "accuracy": 0.6063,
+    "macro_f1": 0.4656,
+    "n_seeds": 1
+   }
+  },
+  "NB10_P0": {
+   "LogisticRegression": {
+    "accuracy": 0.7656,
+    "macro_f1": 0.7472,
+    "n_seeds": 1
+   },
+   "XGBClassifier": {
+    "accuracy": 0.7755,
+    "macro_f1": 0.7528,
+    "n_seeds": 1
+   }
+  },
+  "NB10_P1": {
+   "LogisticRegression": {
+    "accuracy": 0.7491,
+    "macro_f1": 0.7068,
+    "n_seeds": 1
+   },
+   "XGBClassifier": {
+    "accuracy": 0.7601,
+    "macro_f1": 0.7275,
+    "n_seeds": 1
+   }
+  },
+  "NB10_P2": {
+   "LogisticRegression": {
+    "accuracy": 0.744,
+    "macro_f1": 0.687,
+    "n_seeds": 1
+   },
+   "XGBClassifier": {
+    "accuracy": 0.7571,
+    "macro_f1": 0.7025,
+    "n_seeds": 1
+   }
+  },
+  "NB10_P3": {
+   "LogisticRegression": {
+    "accuracy": 0.5837,
+    "macro_f1": 0.4752,
+    "n_seeds": 1
+   },
+   "XGBClassifier": {
+    "accuracy": 0.6204,
+    "macro_f1": 0.5064,
+    "n_seeds": 1
+   }
+  },
+  "NB11_P0": {
+   "RandomForest": {
+    "accuracy": 0.9522,
+    "macro_f1": 0.9525,
+    "n_seeds": 5
+   },
+   "AdaBoost": {
+    "accuracy": 0.5574,
+    "macro_f1": 0.5555,
+    "n_seeds": 5
+   },
+   "ExtraTrees": {
+    "accuracy": 0.9512,
+    "macro_f1": 0.9517,
+    "n_seeds": 5
+   },
+   "LogisticRegression": {
+    "accuracy": 0.875,
+    "macro_f1": 0.8739,
+    "n_seeds": 5
+   }
+  },
+  "NB11_P1": {
+   "RandomForest": {
+    "accuracy": 0.7039,
+    "macro_f1": 0.6283,
+    "n_seeds": 5
+   },
+   "AdaBoost": {
+    "accuracy": 0.5727,
+    "macro_f1": 0.4936,
+    "n_seeds": 5
+   },
+   "ExtraTrees": {
+    "accuracy": 0.6842,
+    "macro_f1": 0.5915,
+    "n_seeds": 5
+   },
+   "LogisticRegression": {
+    "accuracy": 0.7577,
+    "macro_f1": 0.7159,
+    "n_seeds": 5
+   }
+  },
+  "NB11_P2": {
+   "RandomForest": {
+    "accuracy": 0.6987,
+    "macro_f1": 0.5578,
+    "n_seeds": 5
+   },
+   "AdaBoost": {
+    "accuracy": 0.6025,
+    "macro_f1": 0.5263,
+    "n_seeds": 5
+   },
+   "ExtraTrees": {
+    "accuracy": 0.6727,
+    "macro_f1": 0.4909,
+    "n_seeds": 5
+   },
+   "LogisticRegression": {
+    "accuracy": 0.7623,
+    "macro_f1": 0.7105,
+    "n_seeds": 5
+   }
+  },
+  "NB11_P3": {
+   "RandomForest": {
+    "accuracy": 0.5335,
+    "macro_f1": 0.3253,
+    "n_seeds": 5
+   },
+   "AdaBoost": {
+    "accuracy": 0.4628,
+    "macro_f1": 0.3468,
+    "n_seeds": 5
+   },
+   "ExtraTrees": {
+    "accuracy": 0.5207,
+    "macro_f1": 0.2598,
+    "n_seeds": 5
+   },
+   "LogisticRegression": {
+    "accuracy": 0.5811,
+    "macro_f1": 0.4856,
+    "n_seeds": 5
+   }
+  },
+  "NB12_P0": {
+   "BERT_finetuned": {
+    "accuracy": 0.7858,
+    "macro_f1": 0.7383,
+    "n_seeds": 1
+   }
+  },
+  "NB12_P1": {
+   "BERT_finetuned": {
+    "accuracy": 0.7605,
+    "macro_f1": 0.7252,
+    "n_seeds": 1
+   }
+  },
+  "NB12_P2": {
+   "BERT_finetuned": {
+    "accuracy": 0.7123,
+    "macro_f1": 0.6849,
+    "n_seeds": 1
+   }
+  },
+  "NB12_P3": {
+   "BERT_finetuned": {
+    "accuracy": 0.6073,
+    "macro_f1": 0.4994,
+    "n_seeds": 1
+   }
+  },
+  "NEW_LR_P1": {
+   "TFIDF12_LR_balanced": {
+    "accuracy": 0.7894,
+    "macro_f1": 0.7608,
+    "n_seeds": 1
+   }
+  },
+  "NEW_LR_P2": {
+   "TFIDF12_LR_balanced": {
+    "accuracy": 0.7869,
+    "macro_f1": 0.7431,
+    "n_seeds": 1
+   }
+  },
+  "NEW_LR_P3": {
+   "TFIDF12_LR_balanced": {
+    "accuracy": 0.5909,
+    "macro_f1": 0.4815,
+    "n_seeds": 1
+   }
+  }
+ },
+ "selected": {
+  "NB01_P0": "XGB",
+  "NB01_P1": "XGB",
+  "NB01_P2": "XGB",
+  "NB01_P3": "XGB",
+  "NB03_P0": "BernoulliNB",
+  "NB03_P1": "BernoulliNB",
+  "NB03_P2": "BernoulliNB",
+  "NB03_P3": "BernoulliNB",
+  "NB04_P0a": "LogisticRegression",
+  "NB04_P1": "LogisticRegression",
+  "NB04_P2": "LogisticRegression",
+  "NB04_P3": "LogisticRegression",
+  "NB05_P0": "XGB_on_BERT",
+  "NB05_P1": "XGB_on_BERT",
+  "NB05_P2": "XGB_on_BERT",
+  "NB05_P3": "XGB_on_BERT",
+  "NB06_P0": "LSTM_no_embedding",
+  "NB06_P1": "LSTM_no_embedding",
+  "NB06_P2": "LSTM_no_embedding",
+  "NB07_P0": "RoBERTa_finetuned",
+  "NB07_P1": "RoBERTa_finetuned",
+  "NB07_P2": "RoBERTa_finetuned",
+  "NB08_P0": "XGBClassifier",
+  "NB08_P1": "XGBClassifier",
+  "NB08_P2": "XGBClassifier",
+  "NB09_P0": "A_count_xgb",
+  "NB09_P1": "B_tfidf_xgb",
+  "NB09_P2": "B_tfidf_xgb",
+  "NB09_P3": "B_tfidf_xgb",
+  "NB10_P0": "XGBClassifier",
+  "NB10_P1": "XGBClassifier",
+  "NB10_P2": "XGBClassifier",
+  "NB10_P3": "XGBClassifier",
+  "NB11_P0": "RandomForest",
+  "NB11_P1": "LogisticRegression",
+  "NB11_P2": "LogisticRegression",
+  "NB11_P3": "LogisticRegression",
+  "NB12_P0": "BERT_finetuned",
+  "NB12_P1": "BERT_finetuned",
+  "NB12_P2": "BERT_finetuned",
+  "NB12_P3": "BERT_finetuned",
+  "NEW_LR_P1": "TFIDF12_LR_balanced",
+  "NEW_LR_P2": "TFIDF12_LR_balanced",
+  "NEW_LR_P3": "TFIDF12_LR_balanced"
+ },
+ "headline": {
+  "NB01_P0": {
+   "model": "XGB",
+   "accuracy": 0.8059219891809813,
+   "macro_f1": 0.7890163799225244,
+   "weighted_f1": 0.8058695781464418
+  },
+  "NB01_P1": {
+   "model": "XGB",
+   "accuracy": 0.804308626743855,
+   "macro_f1": 0.7864358255457594,
+   "weighted_f1": 0.8041832103734387
+  },
+  "NB01_P2": {
+   "model": "XGB",
+   "accuracy": 0.8025271818983251,
+   "macro_f1": 0.7673740673435928,
+   "weighted_f1": 0.8026318023149812
+  },
+  "NB01_P3": {
+   "model": "XGB",
+   "accuracy": 0.5817815802717665,
+   "macro_f1": 0.46861296480416476,
+   "weighted_f1": 0.5943851638650199
+  },
+  "NB03_P0": {
+   "model": "BernoulliNB",
+   "accuracy": 0.562,
+   "macro_f1": 0.39044715097814303,
+   "weighted_f1": 0.5084105232726359
+  },
+  "NB03_P1": {
+   "model": "BernoulliNB",
+   "accuracy": 0.5345757724374693,
+   "macro_f1": 0.3145622718773187,
+   "weighted_f1": 0.4607186911140404
+  },
+  "NB03_P2": {
+   "model": "BernoulliNB",
+   "accuracy": 0.5291422753881395,
+   "macro_f1": 0.2781461313902238,
+   "weighted_f1": 0.44776116338234506
+  },
+  "NB03_P3": {
+   "model": "BernoulliNB",
+   "accuracy": 0.48215476984656436,
+   "macro_f1": 0.24124032102552592,
+   "weighted_f1": 0.41936688011074885
+  },
+  "NB04_P0a": {
+   "model": "LogisticRegression",
+   "accuracy": 0.8666226788575737,
+   "macro_f1": 0.867912366794925,
+   "weighted_f1": 0.8662206141755514
+  },
+  "NB04_P1": {
+   "model": "LogisticRegression",
+   "accuracy": 0.7570465977033312,
+   "macro_f1": 0.7046868784580571,
+   "weighted_f1": 0.7517962063911465
+  },
+  "NB04_P2": {
+   "model": "LogisticRegression",
+   "accuracy": 0.7551180331080419,
+   "macro_f1": 0.6908589569973865,
+   "weighted_f1": 0.749285641597162
+  },
+  "NB04_P3": {
+   "model": "LogisticRegression",
+   "accuracy": 0.5978233517866129,
+   "macro_f1": 0.45899124667726593,
+   "weighted_f1": 0.5933690415746006
+  },
+  "NB05_P0": {
+   "model": "XGB_on_BERT",
+   "accuracy": 0.9461377384830154,
+   "macro_f1": 0.9450580601384608,
+   "weighted_f1": 0.9455221250387448
+  },
+  "NB05_P1": {
+   "model": "XGB_on_BERT",
+   "accuracy": 0.64851235501765,
+   "macro_f1": 0.5321956250266667,
+   "weighted_f1": 0.6409884689308043
+  },
+  "NB05_P2": {
+   "model": "XGB_on_BERT",
+   "accuracy": 0.654,
+   "macro_f1": 0.5225532513314771,
+   "weighted_f1": 0.6458242917876212
+  },
+  "NB05_P3": {
+   "model": "XGB_on_BERT",
+   "accuracy": 0.46977433701202437,
+   "macro_f1": 0.3356355267386435,
+   "weighted_f1": 0.47808616952058314
+  },
+  "NB06_P0": {
+   "model": "LSTM_no_embedding",
+   "accuracy": 0.9702698335756988,
+   "macro_f1": 0.955010112486942,
+   "weighted_f1": 0.9698049890729753
+  },
+  "NB06_P1": {
+   "model": "LSTM_no_embedding",
+   "accuracy": 0.9539505574406205,
+   "macro_f1": 0.9303157402644731,
+   "weighted_f1": 0.9526236500767468
+  },
+  "NB06_P2": {
+   "model": "LSTM_no_embedding",
+   "accuracy": 0.9367396593673966,
+   "macro_f1": 0.902265251968522,
+   "weighted_f1": 0.9345447025461636
+  },
+  "NB07_P0": {
+   "model": "RoBERTa_finetuned",
+   "accuracy": 0.9746508018623901,
+   "macro_f1": 0.9746462148935184,
+   "weighted_f1": 0.9746485083779544,
+   "accuracy_sd_splits": null,
+   "macro_f1_sd_splits": null,
+   "binary_f1_mean": 0.9743051914001049
+  },
+  "NB07_P1": {
+   "model": "RoBERTa_finetuned",
+   "accuracy": 0.978021978021978,
+   "macro_f1": 0.9780193236714976,
+   "weighted_f1": 0.9780213534689239
+  },
+  "NB07_P2": {
+   "model": "RoBERTa_finetuned",
+   "accuracy": 0.9712418300653595,
+   "macro_f1": 0.9712180264424762,
+   "weighted_f1": 0.9712320922196345
+  },
+  "NB08_P0": {
+   "model": "XGBClassifier",
+   "accuracy": 0.957983193277311,
+   "macro_f1": 0.9555206698063841,
+   "weighted_f1": 0.9578952460104921
+  },
+  "NB08_P1": {
+   "model": "XGBClassifier",
+   "accuracy": 0.9187675070028011,
+   "macro_f1": 0.9121473121473122,
+   "weighted_f1": 0.9184297419591537
+  },
+  "NB08_P2": {
+   "model": "XGBClassifier",
+   "accuracy": 0.9578651685393258,
+   "macro_f1": 0.954176856738319,
+   "weighted_f1": 0.9576095429689592
+  },
+  "NB09_P0": {
+   "model": "A_count_xgb",
+   "accuracy": 0.7499810189051704,
+   "macro_f1": 0.7082031171234954,
+   "weighted_f1": 0.7431350985945974
+  },
+  "NB09_P1": {
+   "model": "B_tfidf_xgb",
+   "accuracy": 0.745847964316219,
+   "macro_f1": 0.7005723310287706,
+   "weighted_f1": 0.7397748168591274
+  },
+  "NB09_P2": {
+   "model": "B_tfidf_xgb",
+   "accuracy": 0.7457145655793908,
+   "macro_f1": 0.6857373944947284,
+   "weighted_f1": 0.7393293515879754
+  },
+  "NB09_P3": {
+   "model": "B_tfidf_xgb",
+   "accuracy": 0.5985153497735279,
+   "macro_f1": 0.4657420345477621,
+   "weighted_f1": 0.600823254880598
+  },
+  "NB10_P0": {
+   "model": "XGBClassifier",
+   "accuracy": 0.7754792180679446,
+   "macro_f1": 0.7528045044640672,
+   "weighted_f1": 0.7738237310879499
+  },
+  "NB10_P1": {
+   "model": "XGBClassifier",
+   "accuracy": 0.7600835152320394,
+   "macro_f1": 0.7274637979739763,
+   "weighted_f1": 0.7587573333015029
+  },
+  "NB10_P2": {
+   "model": "XGBClassifier",
+   "accuracy": 0.7570770888431776,
+   "macro_f1": 0.7024984374837803,
+   "weighted_f1": 0.7563720972543372
+  },
+  "NB10_P3": {
+   "model": "XGBClassifier",
+   "accuracy": 0.6204076497232008,
+   "macro_f1": 0.5063633863733027,
+   "weighted_f1": 0.637159987464576
+  },
+  "NB11_P0": {
+   "model": "RandomForest",
+   "accuracy": 0.9522485905336305,
+   "macro_f1": 0.952545471003582,
+   "weighted_f1": 0.9519710966192558
+  },
+  "NB11_P1": {
+   "model": "LogisticRegression",
+   "accuracy": 0.757710923412736,
+   "macro_f1": 0.7158729080836986,
+   "weighted_f1": 0.7584258989176382
+  },
+  "NB11_P2": {
+   "model": "LogisticRegression",
+   "accuracy": 0.7622685865412872,
+   "macro_f1": 0.7105243321327329,
+   "weighted_f1": 0.7641450457974038
+  },
+  "NB11_P3": {
+   "model": "LogisticRegression",
+   "accuracy": 0.5810895822848515,
+   "macro_f1": 0.4855533261113143,
+   "weighted_f1": 0.5957408143194047
+  },
+  "NB12_P0": {
+   "model": "BERT_finetuned",
+   "accuracy": 0.7858333333333334,
+   "macro_f1": 0.738276600113372,
+   "weighted_f1": 0.7850753959124881
+  },
+  "NB12_P1": {
+   "model": "BERT_finetuned",
+   "accuracy": 0.7604790419161677,
+   "macro_f1": 0.725156201565201,
+   "weighted_f1": 0.7612609998232533
+  },
+  "NB12_P2": {
+   "model": "BERT_finetuned",
+   "accuracy": 0.7122835943940643,
+   "macro_f1": 0.684856620356837,
+   "weighted_f1": 0.7028157344802258
+  },
+  "NB12_P3": {
+   "model": "BERT_finetuned",
+   "accuracy": 0.6072625698324022,
+   "macro_f1": 0.4993624432872255,
+   "weighted_f1": 0.6198089631300454
+  },
+  "NEW_LR_P1": {
+   "model": "TFIDF12_LR_balanced",
+   "accuracy": 0.7894087501186295,
+   "macro_f1": 0.7608109889165292,
+   "weighted_f1": 0.7890538161379287
+  },
+  "NEW_LR_P2": {
+   "model": "TFIDF12_LR_balanced",
+   "accuracy": 0.7868547360172397,
+   "macro_f1": 0.7431338841343859,
+   "weighted_f1": 0.7863873264230199
+  },
+  "NEW_LR_P3": {
+   "model": "TFIDF12_LR_balanced",
+   "accuracy": 0.5909033719174636,
+   "macro_f1": 0.4815028516405562,
+   "weighted_f1": 0.5951187564534557
+  },
+  "NEW_LR_P3LOSO": {
+   "model": "TFIDF12_LR_balanced",
+   "accuracy": 0.46380135842333814,
+   "macro_f1": 0.3542633108138278,
+   "weighted_f1": 0.45302331511870864
+  }
+ },
+ "SOURCE_PROBE_P2": {
+  "condition_text": "P2 deduplicated rows, canonical group-aware split",
+  "text_to_source": {
+   "accuracy": 0.8270153785875208,
+   "accuracy_ci95": [
+    0.8193726124008228,
+    0.8345577431677931
+   ],
+   "macro_f1": 0.739978691961782,
+   "macro_f1_ci95": [
+    0.7285828278515816,
+    0.7507485139071819
+   ],
+   "weighted_f1": 0.8250087151590336,
+   "per_class_f1": {
+    "bipolar": 0.6331811263318112,
+    "conversations": 0.7390366642703091,
+    "depression_reddit": 0.7909061799551713,
+    "health_anxiety": 0.8087855297157622,
+    "reddit_mh": 0.6458583433373349,
+    "students": 0.8230822391154112,
+    "suicidal_mh": 0.9484814951432435,
+    "suicide_tweets": 0.5454545454545454,
+    "unmatched": 0.7250221043324492
+   },
+   "C_selected": 32,
+   "val_macro_f1_by_C": {
+    "0.25": 0.6752439858923597,
+    "0.5": 0.7035059142949184,
+    "1": 0.721986381589623,
+    "2": 0.7322836565189389,
+    "4": 0.7364305220820335,
+    "8": 0.7398889973110838,
+    "16": 0.7420601957371684,
+    "32": 0.7424483921683411
+   },
+   "confusion": [
+    [
+     208,
+     1,
+     13,
+     5,
+     79,
+     3,
+     17,
+     1,
+     15
+    ],
+    [
+     0,
+     514,
+     50,
+     0,
+     0,
+     101,
+     2,
+     10,
+     5
+    ],
+    [
+     1,
+     58,
+     1235,
+     6,
+     36,
+     129,
+     41,
+     33,
+     14
+    ],
+    [
+     0,
+     2,
+     11,
+     313,
+     42,
+     4,
+     4,
+     3,
+     10
+    ],
+    [
+     91,
+     4,
+     38,
+     43,
+     538,
+     6,
+     71,
+     8,
+     53
+    ],
+    [
+     0,
+     68,
+     66,
+     0,
+     5,
+     1191,
+     9,
+     19,
+     9
+    ],
+    [
+     9,
+     14,
+     66,
+     5,
+     29,
+     40,
+     3857,
+     19,
+     28
+    ],
+    [
+     1,
+     45,
+     63,
+     0,
+     7,
+     51,
+     26,
+     177,
+     7
+    ],
+    [
+     5,
+     3,
+     28,
+     13,
+     78,
+     2,
+     39,
+     2,
+     410
+    ]
+   ]
+  },
+  "source_majority_label_map": {
+   "bipolar": "Bipolar",
+   "conversations": "Normal",
+   "depression_reddit": "Normal",
+   "health_anxiety": "Anxiety",
+   "reddit_mh": "Depression",
+   "students": "Normal",
+   "suicidal_mh": "Depression",
+   "suicide_tweets": "Normal",
+   "unmatched": "Stress"
+  },
+  "label_from_true_source": {
+   "accuracy": 0.609560191987462,
+   "accuracy_ci95": [
+    0.6000563228523852,
+    0.618574297188755
+   ],
+   "macro_f1": 0.4979814305314482,
+   "macro_f1_ci95": [
+    0.4889538604671164,
+    0.5068201484872213
+   ],
+   "weighted_f1": 0.5397671248426124,
+   "per_class_f1": {
+    "Anxiety": 0.6966696669666966,
+    "Bipolar": 0.8113879003558719,
+    "Depression": 0.5685483870967742,
+    "Normal": 0.8158151190310455,
+    "Personality disorder": 0.0,
+    "Stress": 0.5934489402697495,
+    "Suicidal": 0.0
+   }
+  },
+  "label_from_predicted_source": {
+   "accuracy": 0.5796845920266431,
+   "accuracy_ci95": [
+    0.5697889117445392,
+    0.5892864139484768
+   ],
+   "macro_f1": 0.44199871401262925,
+   "macro_f1_ci95": [
+    0.43160967571798214,
+    0.4518715503556928
+   ],
+   "weighted_f1": 0.5100759309984116,
+   "per_class_f1": {
+    "Anxiety": 0.6287262872628726,
+    "Bipolar": 0.7083333333333334,
+    "Depression": 0.555907306572116,
+    "Normal": 0.7907168360340566,
+    "Personality disorder": 0.0,
+    "Stress": 0.4103072348860258,
+    "Suicidal": 0.0
+   }
+  },
+  "association_dedup_rows": {
+   "n": 51044,
+   "normalized_mutual_info": 0.5664168548926446,
+   "cramers_v": 0.671157296084416,
+   "H_label_bits": 2.302792085277858,
+   "H_label_given_source_bits": 0.9020191954779996,
+   "share_of_label_entropy_explained": 0.6082932535486977
+  },
+  "sizes": {
+   "train": 35731,
+   "val": 5104,
+   "test": 10209
+  },
+  "headline": {
+   "model": "text_to_source",
+   "accuracy": 0.8270153785875208,
+   "accuracy_ci95": [
+    0.8193726124008228,
+    0.8345577431677931
+   ],
+   "macro_f1": 0.739978691961782,
+   "macro_f1_ci95": [
+    0.7285828278515816,
+    0.7507485139071819
+   ],
+   "weighted_f1": 0.8250087151590336,
+   "per_class_f1": {
+    "bipolar": 0.6331811263318112,
+    "conversations": 0.7390366642703091,
+    "depression_reddit": 0.7909061799551713,
+    "health_anxiety": 0.8087855297157622,
+    "reddit_mh": 0.6458583433373349,
+    "students": 0.8230822391154112,
+    "suicidal_mh": 0.9484814951432435,
+    "suicide_tweets": 0.5454545454545454,
+    "unmatched": 0.7250221043324492
+   }
+  },
+  "runtime_seconds": 202.1,
+  "notebook": "SOURCE_PROBE",
+  "condition": "P2",
+  "finished": "2026-11-30 15:54:03"
+ },
+ "NB08_split_sensitivity": {
+  "status": "supplement",
+  "condition_text": "split-seed sensitivity of NB08 (seeds 42-51)",
+  "summary": {
+   "P0_accuracy": {
+    "mean": 0.9453781512605042,
+    "sd": 0.0154132343783559,
+    "min": 0.927170868347339,
+    "max": 0.969187675070028
+   },
+   "P0_macro_f1": {
+    "mean": 0.9409731639757044,
+    "sd": 0.01650936361330451,
+    "min": 0.9184071729957806,
+    "max": 0.9671943527839271
+   },
+   "P1_accuracy": {
+    "mean": 0.9294117647058824,
+    "sd": 0.01515944257150507,
+    "min": 0.9159663865546218,
+    "max": 0.969187675070028
+   },
+   "P1_macro_f1": {
+    "mean": 0.9234265916507205,
+    "sd": 0.0165801847163679,
+    "min": 0.9080086580086579,
+    "max": 0.9670964985043863
+   },
+   "P2_accuracy": {
+    "mean": 0.9398876404494383,
+    "sd": 0.01665509003322783,
+    "min": 0.9101123595505618,
+    "max": 0.9606741573033708
+   },
+   "P2_macro_f1": {
+    "mean": 0.935055014869348,
+    "sd": 0.018035425153330353,
+    "min": 0.9030633083730428,
+    "max": 0.9578598484848485
+   },
+   "P0_minus_P2_accuracy": {
+    "mean": 0.005490510811066007,
+    "sd": 0.024400645305208513,
+    "min": -0.02789317974380756,
+    "max": 0.04223711956692788
+   },
+   "P0_minus_P2_macro_f1": {
+    "mean": 0.00591814910635653,
+    "sd": 0.026086452568374826,
+    "min": -0.02830907372767888,
+    "max": 0.04765049231670193
+   }
+  },
+  "runtime_seconds": 21.5,
+  "notebook": "NB08",
+  "condition": "split_sensitivity",
+  "finished": "2026-11-30 15:55:29"
+ },
+ "NEW_LR_P3LOSO": {
+  "condition_text": "P3 supplement: leave-one-source-out, eligible folds only (held-out source has >= 2 classes seen in training); predictions pooled over folds; rows of classes absent from training excluded from scoring",
+  "config": {
+   "vectorizer": "TfidfVectorizer(ngram_range=(1, 2), lowercase=True, min_df=2, sublinear_tf=True) on train",
+   "model": "LogisticRegression(class_weight='balanced', solver='lbfgs', max_iter=3000)",
+   "C_grid": [
+    0.25,
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "selection": "validation macro-F1",
+   "text": "raw statement",
+   "C_fixed_from_P3": 8
+  },
+  "pooled": {
+   "per_seed": [
+    {
+     "n": 44905,
+     "accuracy": 0.46380135842333814,
+     "macro_f1": 0.3542633108138278,
+     "weighted_f1": 0.45302331511870864,
+     "per_class_f1": {
+      "Anxiety": 0.4068751761059453,
+      "Bipolar": 0.258211113406321,
+      "Depression": 0.46579370234879824,
+      "Normal": 0.8117428465254553,
+      "Stress": 0.05242640139803737,
+      "Suicidal": 0.1305306250984097
+     },
+     "support": {
+      "Anxiety": 3610,
+      "Bipolar": 809,
+      "Depression": 15080,
+      "Normal": 12483,
+      "Stress": 2288,
+      "Suicidal": 10635
+     },
+     "confusion": [
+      [
+       1444,
+       315,
+       414,
+       725,
+       659,
+       36
+      ],
+      [
+       19,
+       625,
+       101,
+       23,
+       30,
+       11
+      ],
+      [
+       1063,
+       1727,
+       6812,
+       1326,
+       2449,
+       779
+      ],
+      [
+       216,
+       258,
+       581,
+       10922,
+       140,
+       255
+      ],
+      [
+       535,
+       335,
+       764,
+       226,
+       195,
+       157
+      ],
+      [
+       211,
+       772,
+       5497,
+       1205,
+       1678,
+       829
+      ]
+     ]
+    }
+   ],
+   "bootstrap": {
+    "accuracy": 0.46380135842333814,
+    "accuracy_ci95": [
+     0.4593469546821067,
+     0.4681900679211669
+    ],
+    "macro_f1": 0.3542633108138278,
+    "macro_f1_ci95": [
+     0.3497538483655124,
+     0.35847315451417716
+    ],
+    "n_boot": 1000,
+    "boot_seed": 20261130
+   },
+   "accuracy": 0.46380135842333814,
+   "macro_f1": 0.3542633108138278,
+   "weighted_f1": 0.45302331511870864,
+   "per_class_f1": {
+    "Anxiety": 0.4068751761059453,
+    "Bipolar": 0.258211113406321,
+    "Depression": 0.46579370234879824,
+    "Normal": 0.8117428465254553,
+    "Stress": 0.05242640139803737,
+    "Suicidal": 0.1305306250984097
+   },
+   "accuracy_ci95": [
+    0.4593469546821067,
+    0.4681900679211669
+   ],
+   "macro_f1_ci95": [
+    0.3497538483655124,
+    0.35847315451417716
+   ]
+  },
+  "headline": {
+   "model": "TFIDF12_LR_balanced",
+   "accuracy": 0.46380135842333814,
+   "accuracy_ci95": [
+    0.4593469546821067,
+    0.4681900679211669
+   ],
+   "macro_f1": 0.3542633108138278,
+   "macro_f1_ci95": [
+    0.3497538483655124,
+    0.35847315451417716
+   ],
+   "weighted_f1": 0.45302331511870864,
+   "per_class_f1": {
+    "Anxiety": 0.4068751761059453,
+    "Bipolar": 0.258211113406321,
+    "Depression": 0.46579370234879824,
+    "Normal": 0.8117428465254553,
+    "Stress": 0.05242640139803737,
+    "Suicidal": 0.1305306250984097
+   }
+  },
+  "runtime_seconds": 980.8,
+  "notebook": "NEW_LR",
+  "condition": "P3LOSO",
+  "finished": "2026-11-30 15:50:36"
+ }
+}

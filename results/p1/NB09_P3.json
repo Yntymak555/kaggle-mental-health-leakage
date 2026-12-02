@@ -1,0 +1,491 @@
+{
+ "condition_text": "P2 dedup + split by recovered source dataset (sources wholly in train or test; test rows whose near-duplicate group touches a training source dropped); validation = group-aware 1/8 of training-source rows",
+ "config": {
+  "pipeline": "steps 1-11 row-wise; 1,000 rarest words from the TRAINING part only; spaCy lemmas; configs A, B, C with published hyper-parameters; configuration chosen on validation accuracy"
+ },
+ "deviations": [
+  "pandas 3 string regex forced through Python re (object dtype), as in pandas 2 (pyarrow/RE2 would treat \\w as ASCII)",
+  "the 1,000 rarest words: ties among count-1 words are ordered by pandas 3 value_counts; the 2024 tie order cannot be checked",
+  "spaCy en_core_web_sm 3.8.0 (2024: 3.7.x); emoji 2.16; LightGBM 4.7",
+  "reported values are rounded to two decimals in the notebook output"
+ ],
+ "seeds": [
+  null
+ ],
+ "selection": "validation accuracy (mean over seeds)",
+ "sizes": {
+  "train": 30751,
+  "val": 4393,
+  "test": 15896,
+  "unused": 1641,
+  "train_classes": {
+   "0": 1439,
+   "1": 708,
+   "2": 9909,
+   "3": 8464,
+   "4": 783,
+   "5": 708,
+   "6": 8740
+  },
+  "val_classes": {
+   "0": 206,
+   "1": 101,
+   "2": 1416,
+   "3": 1209,
+   "4": 112,
+   "5": 101,
+   "6": 1248
+  },
+  "test_classes": {
+   "0": 1966,
+   "1": 1692,
+   "2": 3759,
+   "3": 6344,
+   "5": 1482,
+   "6": 653
+  }
+ },
+ "test_labels": [
+  "Anxiety",
+  "Bipolar",
+  "Depression",
+  "Normal",
+  "Stress",
+  "Suicidal"
+ ],
+ "models": {
+  "A_count_xgb": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 15896,
+      "accuracy": 0.6271389028686462,
+      "macro_f1": 0.49004768433621454,
+      "weighted_f1": 0.6230195793967305,
+      "per_class_f1": {
+       "Anxiety": 0.6035741253460861,
+       "Bipolar": 0.7327156094084105,
+       "Depression": 0.5602769157316783,
+       "Normal": 0.8185053380782918,
+       "Stress": 0.0378698224852071,
+       "Suicidal": 0.18734429496761335
+      },
+      "support": {
+       "Anxiety": 1966,
+       "Bipolar": 1692,
+       "Depression": 3759,
+       "Normal": 6344,
+       "Stress": 1482,
+       "Suicidal": 653
+      },
+      "confusion": [
+       [
+        1199,
+        25,
+        391,
+        177,
+        90,
+        44
+       ],
+       [
+        87,
+        1028,
+        360,
+        122,
+        20,
+        44
+       ],
+       [
+        367,
+        23,
+        2347,
+        259,
+        40,
+        707
+       ],
+       [
+        107,
+        15,
+        665,
+        5175,
+        21,
+        254
+       ],
+       [
+        244,
+        20,
+        741,
+        233,
+        32,
+        117
+       ],
+       [
+        3,
+        3,
+        115,
+        335,
+        5,
+        188
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.6271389028686462,
+     "accuracy_ci95": [
+      0.6196511701056869,
+      0.6345621540010066
+     ],
+     "macro_f1": 0.49004768433621454,
+     "macro_f1_ci95": [
+      0.4821330812978867,
+      0.4969096853678322
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.6271389028686462,
+    "macro_f1": 0.49004768433621454,
+    "weighted_f1": 0.6230195793967305,
+    "per_class_f1": {
+     "Anxiety": 0.6035741253460861,
+     "Bipolar": 0.7327156094084105,
+     "Depression": 0.5602769157316783,
+     "Normal": 0.8185053380782918,
+     "Stress": 0.0378698224852071,
+     "Suicidal": 0.18734429496761335
+    },
+    "accuracy_ci95": [
+     0.6196511701056869,
+     0.6345621540010066
+    ],
+    "macro_f1_ci95": [
+     0.4821330812978867,
+     0.4969096853678322
+    ]
+   },
+   "val": {
+    "accuracy": 0.7557477805599818,
+    "macro_f1": 0.7013863587092176
+   },
+   "info": [
+    {
+     "fit_seconds": 37.7,
+     "features": 10000
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB09_P3_A_count_xgb.npz",
+   "selected_on_validation": false
+  },
+  "B_tfidf_xgb": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 15896,
+      "accuracy": 0.5985153497735279,
+      "macro_f1": 0.4657420345477621,
+      "weighted_f1": 0.600823254880598,
+      "per_class_f1": {
+       "Anxiety": 0.5568606513614522,
+       "Bipolar": 0.6635242929659173,
+       "Depression": 0.5396033994334277,
+       "Normal": 0.8066938775510204,
+       "Stress": 0.0463768115942029,
+       "Suicidal": 0.18139317438055166
+      },
+      "support": {
+       "Anxiety": 1966,
+       "Bipolar": 1692,
+       "Depression": 3759,
+       "Normal": 6344,
+       "Stress": 1482,
+       "Suicidal": 653
+      },
+      "confusion": [
+       [
+        1043,
+        44,
+        518,
+        136,
+        98,
+        71
+       ],
+       [
+        83,
+        915,
+        456,
+        107,
+        25,
+        53
+       ],
+       [
+        332,
+        21,
+        2381,
+        251,
+        50,
+        710
+       ],
+       [
+        93,
+        41,
+        802,
+        4941,
+        25,
+        326
+       ],
+       [
+        226,
+        42,
+        790,
+        144,
+        40,
+        132
+       ],
+       [
+        3,
+        3,
+        119,
+        327,
+        5,
+        194
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.5985153497735279,
+     "accuracy_ci95": [
+      0.5906501635631606,
+      0.6060675641670861
+     ],
+     "macro_f1": 0.4657420345477621,
+     "macro_f1_ci95": [
+      0.4585650257997058,
+      0.47299927988868745
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.5985153497735279,
+    "macro_f1": 0.4657420345477621,
+    "weighted_f1": 0.600823254880598,
+    "per_class_f1": {
+     "Anxiety": 0.5568606513614522,
+     "Bipolar": 0.6635242929659173,
+     "Depression": 0.5396033994334277,
+     "Normal": 0.8066938775510204,
+     "Stress": 0.0463768115942029,
+     "Suicidal": 0.18139317438055166
+    },
+    "accuracy_ci95": [
+     0.5906501635631606,
+     0.6060675641670861
+    ],
+    "macro_f1_ci95": [
+     0.4585650257997058,
+     0.47299927988868745
+    ]
+   },
+   "val": {
+    "accuracy": 0.7566583200546324,
+    "macro_f1": 0.69398775138041
+   },
+   "info": [
+    {
+     "fit_seconds": 201.9,
+     "features": 2000
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB09_P3_B_tfidf_xgb.npz",
+   "selected_on_validation": true
+  },
+  "C_tfidf_lgbm": {
+   "test": {
+    "per_seed": [
+     {
+      "n": 15896,
+      "accuracy": 0.6062531454453951,
+      "macro_f1": 0.4655740830602802,
+      "weighted_f1": 0.6034031440290122,
+      "per_class_f1": {
+       "Anxiety": 0.5482916330373957,
+       "Bipolar": 0.6646993729251199,
+       "Depression": 0.5445245291792606,
+       "Normal": 0.8134522775716428,
+       "Stress": 0.0439052570768342,
+       "Suicidal": 0.17857142857142858
+      },
+      "support": {
+       "Anxiety": 1966,
+       "Bipolar": 1692,
+       "Depression": 3759,
+       "Normal": 6344,
+       "Stress": 1482,
+       "Suicidal": 653
+      },
+      "confusion": [
+       [
+        1019,
+        32,
+        504,
+        188,
+        99,
+        67
+       ],
+       [
+        83,
+        901,
+        457,
+        132,
+        24,
+        50
+       ],
+       [
+        338,
+        17,
+        2342,
+        278,
+        57,
+        709
+       ],
+       [
+        88,
+        39,
+        675,
+        5152,
+        26,
+        277
+       ],
+       [
+        220,
+        28,
+        762,
+        225,
+        38,
+        131
+       ],
+       [
+        3,
+        2,
+        103,
+        348,
+        5,
+        185
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.6062531454453951,
+     "accuracy_ci95": [
+      0.598450868142929,
+      0.6137440236537494
+     ],
+     "macro_f1": 0.4655740830602802,
+     "macro_f1_ci95": [
+      0.45818603060790086,
+      0.47346676583065866
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.6062531454453951,
+    "macro_f1": 0.4655740830602802,
+    "weighted_f1": 0.6034031440290122,
+    "per_class_f1": {
+     "Anxiety": 0.5482916330373957,
+     "Bipolar": 0.6646993729251199,
+     "Depression": 0.5445245291792606,
+     "Normal": 0.8134522775716428,
+     "Stress": 0.0439052570768342,
+     "Suicidal": 0.17857142857142858
+    },
+    "accuracy_ci95": [
+     0.598450868142929,
+     0.6137440236537494
+    ],
+    "macro_f1_ci95": [
+     0.45818603060790086,
+     0.47346676583065866
+    ]
+   },
+   "val": {
+    "accuracy": 0.7509674482130663,
+    "macro_f1": 0.7003688420067544
+   },
+   "info": [
+    {
+     "fit_seconds": 48.6,
+     "features": 2000
+    }
+   ],
+   "pred_file": "results\\p1\\pred\\NB09_P3_C_tfidf_lgbm.npz",
+   "selected_on_validation": false
+  }
+ },
+ "selected_model": "B_tfidf_xgb",
+ "headline": {
+  "model": "B_tfidf_xgb",
+  "accuracy": 0.5985153497735279,
+  "accuracy_ci95": [
+   0.5906501635631606,
+   0.6060675641670861
+  ],
+  "macro_f1": 0.4657420345477621,
+  "macro_f1_ci95": [
+   0.4585650257997058,
+   0.47299927988868745
+  ],
+  "weighted_f1": 0.600823254880598,
+  "per_class_f1": {
+   "Anxiety": 0.5568606513614522,
+   "Bipolar": 0.6635242929659173,
+   "Depression": 0.5396033994334277,
+   "Normal": 0.8066938775510204,
+   "Stress": 0.0463768115942029,
+   "Suicidal": 0.18139317438055166
+  }
+ },
+ "published": {
+  "metric": "accuracy",
+  "headline_model": "A_count_xgb",
+  "test_n": 13171,
+  "models": {
+   "A_count_xgb": {
+    "accuracy": 0.75,
+    "macro_f1": 0.71,
+    "weighted_f1": 0.75
+   },
+   "B_tfidf_xgb": {
+    "accuracy": 0.75,
+    "macro_f1": 0.71,
+    "weighted_f1": 0.75
+   },
+   "C_tfidf_lgbm": {
+    "accuracy": 0.75,
+    "macro_f1": 0.7,
+    "weighted_f1": 0.74
+   }
+  }
+ },
+ "runtime_seconds": 409.2,
+ "fit_info": [
+  null
+ ],
+ "notebook": "NB09",
+ "condition": "P3",
+ "finished": "2026-11-30 15:25:20",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "xgboost": "3.4.1",
+  "spacy": "3.8.18",
+  "lightgbm": "4.7.0",
+  "emoji": "2.16.0"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "status": "skipped",
+ "reason": "real en->fr->en back-translation not run: no offline MT model (e.g. Helsinki-NLP opus-mt-en-fr / fr-en) is available locally, TextBlob.translate no longer exists, and translating 2 x 53,043 statements would need several GPU hours. P0a (exact-copy augmentation, the most likely outcome of the published run) reproduces the published accuracy within 0.01.",
+ "notebook": "NB04",
+ "condition": "P0b",
+ "finished": "2026-12-02 12:47:07",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0"
+ }
+}

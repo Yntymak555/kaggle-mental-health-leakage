@@ -1,0 +1,180 @@
+{
+ "condition_text": "P0: as published; the unseeded 75/25 split is drawn with random_state [42] (training seed 42, Trainer default)",
+ "config": {
+  "lr": 5e-05,
+  "bs": 8,
+  "accum": 1,
+  "epochs": 3,
+  "wd": 0.0,
+  "warmup_steps": 0,
+  "max_len": 512,
+  "tag": "NB07"
+ },
+ "deviations": [
+  "fine-tuning in fp16 autocast with GradScaler (the notebooks used fp32 on a Kaggle GPU)",
+  "plain PyTorch loop instead of HF Trainer (same optimiser, schedule, clipping, evaluation per epoch)",
+  "dynamic padding per batch instead of padding to the maximum length (identical outputs under the attention mask)",
+  "seeds reduced to [42] by the GPU time budget (protocol: 42, 43, 44 for P1-P3)",
+  "split seed(s) [42] for the unseeded DataFrame.sample(frac=0.75)"
+ ],
+ "sizes": {
+  "train": 5798,
+  "heldout": 1933
+ },
+ "test_labels": [
+  "0",
+  "1"
+ ],
+ "runs": [
+  {
+   "split_seed": 42,
+   "eval": {
+    "per_seed": [
+     {
+      "n": 1933,
+      "accuracy": 0.9746508018623901,
+      "macro_f1": 0.9746462148935184,
+      "weighted_f1": 0.9746485083779544,
+      "per_class_f1": {
+       "0": 0.9749872383869321,
+       "1": 0.9743051914001049
+      },
+      "support": {
+       "0": 973,
+       "1": 960
+      },
+      "confusion": [
+       [
+        955,
+        18
+       ],
+       [
+        31,
+        929
+       ]
+      ]
+     }
+    ],
+    "bootstrap": {
+     "accuracy": 0.9746508018623901,
+     "accuracy_ci95": [
+      0.9679255043973098,
+      0.9808587687532333
+     ],
+     "macro_f1": 0.9746462148935184,
+     "macro_f1_ci95": [
+      0.9679137157754722,
+      0.9808585843311826
+     ],
+     "n_boot": 1000,
+     "boot_seed": 20261130
+    },
+    "accuracy": 0.9746508018623901,
+    "macro_f1": 0.9746462148935184,
+    "weighted_f1": 0.9746485083779544,
+    "per_class_f1": {
+     "0": 0.9749872383869321,
+     "1": 0.9743051914001049
+    },
+    "accuracy_ci95": [
+     0.9679255043973098,
+     0.9808587687532333
+    ],
+    "macro_f1_ci95": [
+     0.9679137157754722,
+     0.9808585843311826
+    ]
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 0.18682077629967384,
+     "seconds": 154.6,
+     "heldout_loss": 0.14753125607967377,
+     "heldout_accuracy": 0.9653388515261252,
+     "heldout_macro_f1": 0.9653031563408789
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.09568505254839066,
+     "seconds": 320.4,
+     "heldout_loss": 0.11634848266839981,
+     "heldout_accuracy": 0.9715468184169684,
+     "heldout_macro_f1": 0.9715424315287855
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.04785753483016943,
+     "seconds": 487.5,
+     "heldout_loss": 0.1281318962574005,
+     "heldout_accuracy": 0.9746508018623901,
+     "heldout_macro_f1": 0.9746462148935184
+    }
+   ],
+   "binary_f1": 0.9743051914001049
+  }
+ ],
+ "selected_model": "RoBERTa_finetuned",
+ "headline": {
+  "model": "RoBERTa_finetuned",
+  "accuracy": 0.9746508018623901,
+  "macro_f1": 0.9746462148935184,
+  "accuracy_ci95": [
+   0.9679255043973098,
+   0.9808587687532333
+  ],
+  "macro_f1_ci95": [
+   0.9679137157754722,
+   0.9808585843311826
+  ],
+  "weighted_f1": 0.9746485083779544,
+  "per_class_f1": {
+   "0": 0.9749872383869321,
+   "1": 0.9743051914001049
+  },
+  "accuracy_sd_splits": null,
+  "macro_f1_sd_splits": null,
+  "binary_f1_mean": 0.9743051914001049,
+  "match": {
+   "accuracy": {
+    "published": 0.983445,
+    "reproduced": 0.9746508018623901,
+    "abs_diff": 0.008794198137609954,
+    "within_0.01": true
+   }
+  }
+ },
+ "published": {
+  "metric": "accuracy (final epoch on the held-out 25 %)",
+  "headline_model": "RoBERTa_finetuned",
+  "test_n": 1933,
+  "models": {
+   "RoBERTa_finetuned": {
+    "accuracy": 0.983445
+   }
+  },
+  "binary_f1": 0.982906,
+  "per_epoch_accuracy": [
+   0.958096,
+   0.981376,
+   0.983445
+  ]
+ },
+ "runtime_seconds": 494.1,
+ "seeds": [
+  42
+ ],
+ "notebook": "NB07",
+ "condition": "P0",
+ "finished": "2026-12-01 01:59:32",
+ "library_versions": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.17.0"
+ }
+}
